@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Jarvis</title>
-<link rel="manifest" href="manifest.webmanifest?v=v93">
-<link rel="apple-touch-icon" href="icone-v3-180.png?v=v93">
-<link rel="icon" href="icone-v3-192.png?v=v93">
+<link rel="manifest" href="manifest.webmanifest?v=v94">
+<link rel="apple-touch-icon" href="icone-v3-180.png?v=v94">
+<link rel="icon" href="icone-v3-192.png?v=v94">
 <link rel="apple-touch-startup-image" href="splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)">
@@ -81,6 +81,9 @@ body.semlogin #app,body.travado #app{visibility:hidden}
 #cartoes.velho{filter:grayscale(1)}
 #cartoes.velho .jan::after,#cartoes.velho .vida::before,#cartoes.velho .bola::before,#cartoes.velho .bola::after{animation:none!important}
 .vazio{padding:40px 12px;text-align:center;font-size:16px;line-height:1.5;color:var(--apagado)}
+#cartoes:has(>.vazio:only-child){flex:1;justify-content:center}
+#rola{display:flex;flex-direction:column}
+.proxima{padding:4px 12px;text-align:center;font-size:15px;line-height:1.5;color:var(--apagado);overflow-wrap:anywhere}
 #ligaAvisos{padding:7px 15px;border-radius:999px;background:var(--verde);border:1px solid var(--verde);color:#06210f;font-size:13px;font-weight:700}
 #ligaAvisos[hidden]{display:none}
 #rodapeVersao{flex:1 0 100%;order:9;text-align:center;font-size:12px;color:var(--apagado);font-variant-numeric:tabular-nums}
@@ -143,11 +146,11 @@ body.semlogin #app,body.travado #app{visibility:hidden}
   <button class="sec" id="travaSai" style="display:none">Entrar com e-mail e senha</button>
 </div></div>
 
-<script src="config.js?v=v93"></script>
+<script src="config.js?v=v94"></script>
 <script>
 
 /* ====== Jarvis iPhone: uma tela só de vistoria ====== */
-const VERSAO = "v93";
+const VERSAO = "v94";
 /* a versão vem de um lugar só: versao.json, pelo gerar.py */
 const CFG = window.JARVIS_CFG;
 /* v10.4: o iOS limpa o localStorage de PWA parada; a sessão, a chave do Face ID e a hora do último Face ID também ficam em IndexedDB e num cookie de longa duração (reserva). */
@@ -264,10 +267,10 @@ $q("sn").addEventListener("keydown", e => { if(e.key === "Enter") entrar(); });
 const VALE = 60000;          /* o PC grava a cada 20 s: mais que isto sem gravar = sem contato */
 const VALE_LEITURA = 15 * 60000;   /* leitura do limite mais velha que isto = "--%" */
 const ERRO_NA_TELA = 30 * 60;        /* segundos que um "com erro" fica na tela */
-/* um cartão por terminal (cor da borda, ordem na tela) */
+/* cartão só para terminal rodando ou travado (cor da borda, ordem na tela); livre some */
 const SIT = { trab: ["var(--verde)", 0], test: ["var(--amarelo)", 1], erro: ["var(--vermelho)", 2], parado: ["var(--vermelho)", 3], livre: ["var(--livre)", 4] };
 const PARADO_S = 10 * 60;
-/* "parado" só com ordem entregue, sem registro e sem atividade há mais de 10 min; sem ordem = "livre" */
+/* "parado" (na tela: travado) só com ordem entregue, sem registro e sem atividade há mais de 10 min; sem ordem = "livre" */
 function situ(j, velho){
   if(j.sit === "trab" || j.sit === "test") return !velho && j.agora && j.visto && Date.now() / 1000 - j.visto > PARADO_S ? "parado" : j.sit;
   if(j.sit === "parado") return j.oid || j.titulo ? "parado" : "livre";
@@ -288,10 +291,11 @@ function cartao(j, velho){
   const nome = el("div", "nome"), bola = el("i", "bola"); bola.setAttribute("aria-hidden", "true");
   nome.append(bola, el("h2", null, j.nome)); l1.append(nome); c.append(l1);
   const livre = sit === "livre";
-  if(livre || sit === "parado") l1.append(el("span", "estado", sit));
+  if(sit === "parado") l1.append(el("span", "estado", "travado"));
   if(j.n && !livre) l1.append(el("span", "parte", x + "/" + j.n));
   if(!livre){
     if(j.oid) c.append(el("div", "ordem", j.oid + (j.n ? " · passo " + x + " de " + j.n : "")));
+    else if(j.n) c.append(el("div", "ordem", "passo " + x + " de " + j.n));
     if(j.titulo) c.append(el("div", "tit", j.titulo));
     if(j.n){ const b = el("div", "barra"), i = el("i"); i.style.width = Math.round(100 * x / j.n) + "%"; b.append(i); c.append(b); }
     if(sit === "parado" || (sit !== "erro" && j.agora)){ c.append(el("div", "agora"), el("div", "vida")); }          /* quem preenche é o vivo() */
@@ -316,10 +320,11 @@ function vivo(){
     if(!a || !j) return;
     const seg = j.visto && !velho ? Math.max(0, Math.floor(Date.now() / 1000 - j.visto)) : null;      /* sem contato: não conta tempo */
     const parada = situ(j, velho) === "parado";
-    if(parada) escreve(a, seg !== null ? "Parado há " + haQuanto(seg) : j.nota || "Parado");
+    if(parada) escreve(a, j.sit === "parado" && j.nota ? "Travado: " + j.nota : seg !== null ? "Travado: ordem sem registro e sem atividade há " + haQuanto(seg) : "Travado: ordem sem registro e sem atividade");
     else if(a.dataset.t !== j.agora || !a.firstElementChild){ a.textContent = ""; a.append(el("b", null, "Agora: "), j.agora); }
     a.dataset.t = j.agora;
-    escreve(c.querySelector(".vida"), seg === null || parada ? "" : "há " + haQuanto(seg));
+    const ha = !velho && j.desde ? Math.max(0, Math.floor(Date.now() / 1000 - j.desde)) : seg;       /* há quanto tempo a ordem está com o terminal */
+    escreve(c.querySelector(".vida"), ha === null || parada ? "" : "há " + haQuanto(ha));
   });
   /* bolinha do topo: só quando alguma janela está trabalhando de verdade (não "Parado há") */
   const alguma = !velho && lista.some(j => situ(j, velho) === "trab");
@@ -334,16 +339,13 @@ function horaBrasilia(ms){
   return hora + (dia.format(d) === dia.format(new Date(Date.now() + 86400000)) ? " de amanhã" : " de " + dia.format(d));
 }
 /* uma linha só no topo, montada dos mesmos dados dos cartões; erro primeiro e em destaque */
-const FRASE = [["erro", "com erro", "com erro"], ["trab", "trabalhando", "trabalhando"], ["test", "testando", "testando"], ["parado", "parado", "parados"], ["terminou", "terminou", "terminaram"]];
+const FRASE = [["erro", "com erro", "com erro"], ["trab", "trabalhando", "trabalhando"], ["test", "testando", "testando"], ["parado", "travado", "travados"], ["terminou", "terminou", "terminaram"]];
 function resumo(lista){
   const box = $q("resumo"); box.innerHTML = "";
   if(!lista) return;
   const partes = [];
   FRASE.forEach(([sit, um, varios]) => { const n = lista.filter(j => j.sit === sit).length; if(n) partes.push(el("span", sit, n + " " + (n > 1 ? varios : um))); });
   if(partes.length > 1 && partes[partes.length - 1].className === "terminou") partes.pop();      /* "terminou" só entra se não houver outra situação: a linha fica grande */
-  const fila = lista.reduce((s, j) => s + (j.fila || 0), 0);
-  if(fila) partes.push(el("span", null, fila + " na fila"));
-  if(!partes.length) partes.push(el("span", null, "Tudo livre, nada na fila"));
   partes.forEach((p, i) => { if(i) box.append(", "); box.append(p); });
   ajustaResumo();
 }
@@ -388,15 +390,20 @@ function desenha(){
   $q("semContato").classList.toggle("on", velho);
   $q("semHora").textContent = !velho ? "" : linhaJan ? "Última informação " + quando(new Date(linhaJan.atualizado_em).getTime()) + ". O que aparece abaixo é dessa hora." : "Ainda não recebi nada do PC.";
   /* o cartão só é refeito quando algo muda (o brilho não reinicia); o erro e a previsão vencem com o tempo */
-  const visiveis = lista ? lista.slice().sort((a, b) => (SIT[situ(a, velho)][1] - SIT[situ(b, velho)][1]) || (a.id - b.id)) : [];
+  const visiveis = lista ? lista.filter(j => ["trab", "test", "parado"].includes(situ(j, velho))).sort((a, b) => (SIT[situ(a, velho)][1] - SIT[situ(b, velho)][1]) || (a.id - b.id)) : [];
   const parado = j => Object.assign({}, j, { visto: 0, agora: j.agora ? 1 : 0 });          /* o que muda toda hora fica com o vivo() */
-  const sig = JSON.stringify([lista && lista.map(parado), velho, tentei, visiveis.map(j => [j.id, situ(j, velho), temPrevisao(j, velho)])]);
+  const dados = (linhaJan && linhaJan.dados) || {};
+  const fila = dados.fila || { n: (lista || []).reduce((s, j) => s + (j.fila || 0), 0), proxima: "" };
+  const sig = JSON.stringify([lista && lista.map(parado), fila, velho, tentei, visiveis.map(j => [j.id, situ(j, velho), temPrevisao(j, velho)])]);
   if(sig !== sigTela){
     sigTela = sig;
-    resumo(velho || !lista ? null : lista.map(j => Object.assign({}, j, { sit: situ(j, velho) })));   /* sem contato: nada de resumo velho */
+    resumo(velho || !lista ? null : visiveis.map(j => Object.assign({}, j, { sit: situ(j, velho) })));   /* sem contato: nada de resumo velho */
     const box = $q("cartoes"); box.classList.toggle("velho", velho);
-    if(!visiveis.length){ box.innerHTML = ""; if(!lista && !velho) box.append(el("div", "vazio", tentei ? "O PC ainda está preparando os cartões. Aguarde um instante." : "Carregando…")); }
-    else trocaCartoes(box, visiveis, velho);
+    trocaCartoes(box, visiveis, velho);
+    const espera = lista && !velho && fila.n > 0 ? fila.n + " na fila" + (fila.proxima ? " · próxima: " + fila.proxima : "") : "";
+    if(!lista && !velho) box.append(el("div", "vazio", tentei ? "O PC ainda está preparando os cartões. Aguarde um instante." : "Carregando…"));
+    else if(espera) box.append(el("div", visiveis.length ? "proxima" : "vazio", espera));
+    else if(!visiveis.length && !velho) box.append(el("div", "vazio", "Fila vazia — nada rodando"));
   }
   vivo();
   semana();
