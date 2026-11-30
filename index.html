@@ -6,10 +6,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Jarvis">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Jarvis</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icone-v3-180.png">
-<link rel="icon" href="icone-v3-192.png">
+<link rel="manifest" href="manifest.webmanifest?v=v92">
+<link rel="apple-touch-icon" href="icone-v3-180.png?v=v92">
+<link rel="icon" href="icone-v3-192.png?v=v92">
 <link rel="apple-touch-startup-image" href="splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)">
@@ -76,6 +79,7 @@ body.semlogin #app,body.travado #app{visibility:hidden}
 .vazio{padding:40px 12px;text-align:center;font-size:16px;line-height:1.5;color:var(--apagado)}
 #ligaAvisos{padding:7px 15px;border-radius:999px;background:var(--verde);border:1px solid var(--verde);color:#06210f;font-size:13px;font-weight:700}
 #ligaAvisos[hidden]{display:none}
+#rodapeVersao{flex:1 0 100%;order:9;text-align:center;font-size:12px;color:var(--apagado);font-variant-numeric:tabular-nums}
 #pe{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 16px calc(env(safe-area-inset-bottom) + 6px)}
 #semana{flex:1 0 100%;padding:11px 16px;border-radius:18px;background:var(--cartao);border:1px solid var(--borda)}
 #semana h3{font-size:12px;font-weight:600;color:var(--apagado)}
@@ -115,6 +119,7 @@ body.semlogin #app,body.travado #app{visibility:hidden}
       <small id="semUltima"></small>
     </section>
     <button id="ligaAvisos" hidden>🔔 Ligar avisos</button>
+    <div id="rodapeVersao"></div>
   </footer>
 </div>
 <div class="tela" id="login"><div class="caixa">
@@ -133,11 +138,12 @@ body.semlogin #app,body.travado #app{visibility:hidden}
   <button class="sec" id="travaSai" style="display:none">Entrar com e-mail e senha</button>
 </div></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=v92"></script>
 <script>
 
 /* ====== Jarvis iPhone: uma tela só de vistoria ====== */
-const VERSAO = "v91";
+const VERSAO = "v92";
+const HORA_VERSAO = "06:06";          /* versão e hora vêm de um lugar só: versao.json, pelo gerar.py */
 const CFG = window.JARVIS_CFG;
 /* v10.4: o iOS limpa o localStorage de PWA parada; a sessão, a chave do Face ID e a hora do último Face ID também ficam em IndexedDB e num cookie de longa duração (reserva). */
 const DUR = { jv_sess: "jv_r", jv_passkey: "jv_p", jv_faceok: "jv_f" };
@@ -166,6 +172,12 @@ async function hidrata(){
   sess = ARM.get("jv_sess"); return rest0;
 }
 const $q = id => document.getElementById(id);
+/* "Jarvis iPhone v92 · atualizado 06:10 · PC 06:12:05" (a hora da última informação que o PC mandou) */
+function rodape(pc){
+  const h = pc ? new Date(pc).toLocaleTimeString("pt-BR") : "";
+  $q("rodapeVersao").textContent = "Jarvis iPhone " + VERSAO + " · atualizado " + HORA_VERSAO + (h ? " · PC " + h : "");
+}
+rodape();
 let sess = ARM.get("jv_sess");
 
 /* ---------- Supabase (REST + login), sem bibliotecas ---------- */
@@ -371,6 +383,7 @@ function desenha(){
   }
   vivo();
   semana();
+  rodape(linhaJan && linhaJan.atualizado_em);
 }
 let puxando = null;
 function puxa(){
@@ -454,14 +467,19 @@ if("serviceWorker" in navigator){
 }
 async function confereVersao(){
   try{
-    const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" }); const j = await r.json();
-    if(j.versao && j.versao !== VERSAO){
-      if(swReg) await swReg.update().catch(() => {});
-      if(!navigator.serviceWorker || !navigator.serviceWorker.controller) location.reload();
-    }
-  }catch(e){}
+    const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" }); if(!r.ok) return;
+    const j = await r.json();
+    if(!j.versao || j.versao === VERSAO) return;
+    let ja = null; try{ ja = JSON.parse(sessionStorage.getItem("jv_recarga")); }catch(e){}
+    if(ja && ja.v === j.versao && Date.now() - ja.t < 2 * 60 * 1000) return;      // já recarreguei há pouco para esta: não fica em volta
+    try{ sessionStorage.setItem("jv_recarga", JSON.stringify({ v: j.versao, t: Date.now() })); }catch(e){}
+    try{ if(swReg) await swReg.update(); }catch(e){}
+    try{ if(window.caches) await Promise.all((await caches.keys()).map(k => caches.delete(k))); }catch(e){}
+    location.replace("./?v=" + encodeURIComponent(j.versao));
+  }catch(e){}                                                                      // sem rede: tenta de novo daqui a pouco
 }
-setInterval(() => { if(!document.hidden) confereVersao(); }, 10 * 60 * 1000);
+confereVersao();
+setInterval(() => { if(!document.hidden) confereVersao(); }, 2 * 60 * 1000);
 document.addEventListener("visibilitychange", () => {
   if(document.hidden) return;
   mantemTela(); confereVersao();

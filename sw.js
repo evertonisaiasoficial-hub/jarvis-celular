@@ -1,6 +1,6 @@
-// Jarvis iPhone v91: guarda a "casca" do app (abre rápido) e mostra as notificações. Os dados sempre vêm da rede (Supabase).
+// Jarvis iPhone v92: guarda a "casca" do app (abre rápido) e mostra as notificações. Os dados sempre vêm da rede (Supabase).
 // Cada versão nova tem um nome de cache novo: o iPhone baixa a versão nova ao abrir e troca sozinho.
-const V = "jarvis-v91";
+const V = "jarvis-v92";
 const CASCA = ["./", "index.html", "config.js", "manifest.webmanifest", "icone-v3-180.png", "icone-v3-192.png", "icone-v3-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CASCA.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -8,7 +8,7 @@ self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if(e.request.method !== "GET" || u.origin !== location.origin) return;          // Supabase: direto da rede
   if(u.pathname.endsWith("version.json")) return;                                // versão: sempre da rede
-  e.respondWith(fetch(e.request, { cache: "no-cache" }).then(r => { if(r.ok){ const c = r.clone(); caches.open(V).then(ca => ca.put(e.request, c)); } return r; })
+  e.respondWith(fetch(e.request, { cache: "no-store" }).then(r => { if(r.ok){ const c = r.clone(); caches.open(V).then(ca => ca.put(e.request, c)); } return r; })
     .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match("index.html"))));
 });
 self.addEventListener("push", e => {
