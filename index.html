@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Jarvis</title>
-<link rel="manifest" href="manifest.webmanifest?v=v102">
-<link rel="apple-touch-icon" href="icone-v3-180.png?v=v102">
-<link rel="icon" href="icone-v3-192.png?v=v102">
+<link rel="manifest" href="manifest.webmanifest?v=v105">
+<link rel="apple-touch-icon" href="icone-v3-180.png?v=v105">
+<link rel="icon" href="icone-v3-192.png?v=v105">
 <link rel="apple-touch-startup-image" href="splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)">
@@ -122,6 +122,46 @@ body.semlogin #app,body.travado #app{visibility:hidden}
 .pd [hidden]{display:none}
 .voltou{padding:14px 18px;border-radius:18px;border:1px solid var(--verde);background:rgba(74,222,128,.12);color:var(--verde);font-size:17px;font-weight:700;text-align:center}
 #cfgPC,#cfgSil{padding:7px 15px;border-radius:999px;background:var(--livre);border:0;color:var(--texto);font-size:13px;font-weight:700}
+/* (I4) Cuida Aí ao vivo e terminais */
+.bloco{flex:none;margin-bottom:18px}
+.bloco h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px;font-size:15px;font-weight:600;color:var(--apagado)}
+.bloco h3 small{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.bloco h3 small.velho{color:var(--alerta)}
+#vivoQuadro{position:relative;display:block;width:100%;min-height:150px;padding:0;border-radius:18px;overflow:hidden;background:var(--cartao);border:1px solid var(--borda);color:var(--apagado)}
+#vivoQuadro img{display:block;width:100%;height:auto}
+#vivoQuadro [hidden]{display:none}
+#vivoMsg{display:block;padding:34px 18px;font-size:16px;line-height:1.5;text-align:center}
+#vivoQuadro img:not([hidden])+#vivoMsg{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:rgba(0,0,0,.75);color:var(--precisa);font-size:14px;font-weight:700}
+#vivoDica{display:block;margin-top:8px;font-size:12px;color:var(--apagado);text-align:center}
+#vivoDica[hidden]{display:none}
+#zoom{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;overflow:hidden;background:#000;touch-action:none}
+#zoom.on{display:flex}body.semlogin #zoom,body.travado #zoom{display:none}
+#zoom img{max-width:100%;max-height:100%;transform-origin:center;will-change:transform}
+#zoomFecha{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:14px;padding:11px 18px;border-radius:999px;border:0;background:rgba(48,50,56,.9);color:#fff;font-size:16px;font-weight:700}
+#zoomHora{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 10px);text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none}
+#termAbas{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.aba{flex:0 0 164px;min-width:0;text-align:left;padding:10px 12px;border-radius:14px;background:var(--cartao);border:2px solid var(--livre);color:var(--texto)}
+.aba b,.aba span,.aba small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aba b{font-size:15px;font-weight:700}
+.aba span{margin-top:3px;font-size:13px;font-weight:700;color:var(--apagado);font-variant-numeric:tabular-nums}
+.aba small{margin-top:2px;font-size:12px;color:var(--apagado)}
+.aba.trab{border-color:var(--amarelo);background:linear-gradient(180deg,rgba(250,204,21,.2),rgba(250,204,21,.05)),var(--cartao)}
+.aba.trab span{color:var(--amarelo)}
+.aba.sel{box-shadow:0 0 0 2px var(--texto)}
+#termVazio{padding:14px;font-size:14px;color:var(--apagado);text-align:center}
+#termAberto{margin-top:10px}
+#termAberto[hidden],#termVazio[hidden]{display:none}
+#termOrdem{margin:0 2px 8px;font-size:13px;line-height:1.4;color:var(--apagado);overflow-wrap:anywhere}
+#termTexto{height:300px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px;border-radius:14px;background:#000;border:1px solid var(--borda);font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+#termProntos{display:flex;gap:6px;margin-top:8px}
+#termProntos button{flex:1;min-width:0;min-height:44px;padding:0 4px;border-radius:12px;border:0;background:var(--livre);color:var(--texto);font-size:15px;font-weight:700}
+#termLinha{display:flex;gap:8px;margin-top:8px}
+#termCampo{flex:1;min-width:0;padding:13px 14px;border-radius:14px;border:1px solid var(--borda);background:#101114;color:var(--texto);font-size:16px;user-select:text;-webkit-user-select:text}
+#termEnvia{flex:none;padding:0 18px;border-radius:14px;border:0;background:var(--verde);color:#06210f;font-size:16px;font-weight:700}
+#termEnvio button:disabled,#termCampo:disabled{opacity:.45}
+#termSit{min-height:19px;margin-top:7px;font-size:14px;font-weight:700;text-align:center;color:var(--verde)}
+#termSit.ruim{color:var(--alerta)}
+body.digitando #pe,body.digitando #btnFalar,body.digitando #transcrito{display:none}
 /* Botão de falar */
 #btnFalar{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 20px);right:20px;width:64px;height:64px;border-radius:50%;background:var(--verde);border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(74,222,128,.4);z-index:50;cursor:pointer;transition:transform .15s}
 #btnFalar:active{transform:scale(.92)}
@@ -149,6 +189,25 @@ body.semlogin #app,body.travado #app{visibility:hidden}
     <div id="puxa">Puxe para atualizar</div>
     <div id="precisa" role="alert"></div>
     <div id="semContato" role="status"><b>Sem contato com o PC</b><small id="semHora"></small></div>
+    <section class="bloco" id="aoVivo" aria-label="Cuida Aí ao vivo">
+      <h3>Cuida Aí ao vivo <small id="vivoHora"></small></h3>
+      <button id="vivoQuadro" aria-label="Ampliar a imagem do Cuida Aí"><img id="vivoImg" alt="Janela do Cuida Aí no PC" hidden><span id="vivoMsg">Aguardando o PC</span></button>
+      <small id="vivoDica" hidden>Toque na imagem para ampliar</small>
+    </section>
+    <section class="bloco" id="terms" aria-label="Terminais do Jarvis">
+      <h3>Terminais <small id="termHora"></small></h3>
+      <div id="termAbas"></div>
+      <div id="termVazio">Aguardando o PC</div>
+      <div id="termAberto" hidden>
+        <div id="termOrdem"></div>
+        <pre id="termTexto"></pre>
+        <div id="termEnvio">
+          <div id="termProntos"><button data-tecla="enter">Enter</button><button data-tecla="esc">Esc</button><button data-texto="1">1</button><button data-texto="2">2</button><button data-texto="/login">/login</button></div>
+          <div id="termLinha"><input id="termCampo" type="text" placeholder="Escreva para o terminal" autocapitalize="none" autocomplete="off" enterkeyhint="send" maxlength="2000"><button id="termEnvia">Enviar</button></div>
+          <div id="termSit" role="status"></div>
+        </div>
+      </div>
+    </section>
     <div id="linhaResumo"><i class="bola" id="bolaTopo" aria-hidden="true" hidden></i><h1 id="resumo"></h1></div>
     <div id="cartoes"><div class="vazio">Carregando…</div></div>
     <section id="cameras" aria-labelledby="camTitulo">
@@ -174,6 +233,7 @@ body.semlogin #app,body.travado #app{visibility:hidden}
   </button>
   <div id="transcrito"><div class="label">Transcrito:</div><span id="txtTranscrito"></span></div>
 </div>
+<div id="zoom"><img id="zoomImg" alt="Cuida Aí ampliado"><button id="zoomFecha">Fechar</button><div id="zoomHora"></div></div>
 <div class="tela" id="login"><div class="caixa">
   <h2>Jarvis</h2>
   <p>Entre com a conta do dono (a mesma do Cuida Aí). Só o dono vê o Jarvis.</p>
@@ -209,11 +269,11 @@ body.semlogin #app,body.travado #app{visibility:hidden}
   <button class="sec" id="travaSai" style="display:none">Entrar com e-mail e senha</button>
 </div></div>
 
-<script src="config.js?v=v102"></script>
+<script src="config.js?v=v105"></script>
 <script>
 
 /* ====== Jarvis iPhone: uma tela só de vistoria ====== */
-const VERSAO = "v102";
+const VERSAO = "v105";
 /* a versão vem de um lugar só: versao.json, pelo gerar.py */
 const CFG = window.JARVIS_CFG;
 /* v10.4: o iOS limpa o localStorage de PWA parada; a sessão, a chave do Face ID e a hora do último Face ID também ficam em IndexedDB e num cookie de longa duração (reserva). */
@@ -699,7 +759,7 @@ $q("ligaAvisos").onclick = async () => {
 };
 let relogio = null;
 function comeca(){
-  desenha(); puxa(); preparaAvisos(); initGravacao();
+  desenha(); puxa().then(iniciaAoVivo); preparaAvisos(); initGravacao();
   if(!relogio){
     relogio = setInterval(() => { if(!document.hidden) puxa(); }, 5000);
     setInterval(() => { if(!document.hidden) desenha(); }, 1000);          /* conta os segundos e troca a situação sozinho; só refaz cartão que mudou */
@@ -708,10 +768,187 @@ function comeca(){
 addEventListener("offline", () => { falhou = true; tentei = true; desenha(); });
 addEventListener("online", puxa);
 
+/* ---------- (I4) Cuida Aí ao vivo e terminais ----------
+   Imagem: o app grava jarvis_aovivo.ver_ate (só com a tela aberta) e baixa o quadro do bucket privado jarvis-aovivo.
+   Terminais: jarvis_abas (estado, detalhe, saida). Digitar: jarvis_aovivo_eventos (só o dono insere).
+   O PC avisa que já sabe mandar/receber em jarvis_uso id=pontinho, dados.remoto (ordem E18); sem isso: "Aguardando o PC". */
+const ALVO_CUIDAI = "ver:Cuida Aí Lojas";
+const pcRemoto = () => !!(linhaJan && linhaJan.dados && linhaJan.dados.remoto) && idade(linhaJan) < 60000;
+const aberta = () => !!sess && !document.hidden && !document.body.classList.contains("semlogin") && !document.body.classList.contains("travado");
+const horaSeg = iso => new Date(iso).toLocaleTimeString("pt-BR");
+let verEm = 0, quadroDe = "", quadroEm = 0, quadroUrl = "", vendoImg = false;
+function pedeImagem(liga){
+  verEm = liga ? Date.now() : 0;
+  return rest("jarvis_aovivo?id=eq.pc", { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify(liga ? { ver_ate: new Date(Date.now() + 20000).toISOString(), alvo: ALVO_CUIDAI } : { ver_ate: null }) });
+}
+function msgVivo(t){ const m = $q("vivoMsg"); m.hidden = !t; escreve(m, t || ""); }
+function horaVivo(){
+  const h = $q("vivoHora"), tem = !!quadroDe, velho = tem && Date.now() - quadroEm > 20000;
+  h.classList.toggle("velho", velho);
+  escreve(h, tem ? "Último quadro " + horaSeg(quadroDe) + (velho ? " · parado" : "") : "");
+  escreve($q("zoomHora"), h.textContent);
+}
+async function vivoImagem(){
+  if(vendoImg || !aberta()) return;
+  if(!pcRemoto()){ msgVivo("Aguardando o PC"); horaVivo(); return; }
+  vendoImg = true;
+  try{
+    if(Date.now() - verEm > 6000) await pedeImagem(true);
+    const r = ((await rest("jarvis_aovivo?id=eq.pc&select=quadro,aviso,atualizado_em")) || [])[0] || {};
+    const aviso = String(r.aviso || ""), mini = /minimizad/i.test(aviso);
+    if(r.quadro && r.atualizado_em !== quadroDe){
+      const p = await busca(CFG.url + "/storage/v1/object/authenticated/jarvis-aovivo/pc.jpg?t=" + Date.now(), { headers: { apikey: CFG.anon, Authorization: "Bearer " + await token() } });
+      if(!p.ok) throw new Error("sem imagem");
+      const url = URL.createObjectURL(await p.blob()), antiga = quadroUrl;
+      quadroUrl = url; quadroDe = r.atualizado_em; quadroEm = Date.now();
+      $q("vivoImg").src = url; $q("zoomImg").src = url; $q("vivoImg").hidden = $q("vivoDica").hidden = false;
+      if(antiga) setTimeout(() => URL.revokeObjectURL(antiga), 1000);
+    }
+    msgVivo(mini ? "Minimizado no PC" : r.quadro ? "" : /^Sem janela/.test(aviso) ? "O Cuida Aí não está aberto no PC" : "Pedindo a imagem ao PC…");
+  }catch(e){ msgVivo("Sem imagem agora. Tentando de novo…"); }
+  finally{ vendoImg = false; horaVivo(); }
+}
+
+let termos = [], termSel = "", sigAbas = "", vendoTerm = false, envio = null;
+const parteDe = d => d && d.n > 0 ? "PARTE " + (d.passo_n || d.f || 0) + " de " + d.n : "";
+const limpaTexto = t => String(t || "").replace(/\x1b\[[0-9;?]*[ -\/]*[@-~]/g, "").replace(/\r/g, "").split("\n").slice(-40).join("\n").replace(/\s+$/, "");
+function desenhaAbas(){
+  const lista = termos.slice().sort((a, b) => (b.estado === "trab") - (a.estado === "trab") || a.nome.localeCompare(b.nome));
+  const sig = JSON.stringify([termSel, lista.map(t => [t.nome, t.estado, t.detalhe && [t.detalhe.titulo, t.detalhe.oid, parteDe(t.detalhe)]])]);
+  if(sig !== sigAbas){
+    sigAbas = sig;
+    const box = $q("termAbas"), x = box.scrollLeft;
+    box.replaceChildren(...lista.map(t => {
+      const trab = t.estado === "trab", d = trab && t.detalhe || null;
+      const b = el("button", "aba" + (trab ? " trab" : "") + (t.nome === termSel ? " sel" : ""));
+      b.dataset.nome = t.nome;
+      b.append(el("b", null, t.nome), el("span", null, trab ? parteDe(d) || "Trabalhando" : "Parado"), el("small", null, d ? d.titulo || d.oid || "" : "sem ordem"));
+      b.onclick = () => abreTerm(t.nome);
+      return b;
+    }));
+    box.scrollLeft = x;
+  }
+  $q("termVazio").hidden = !!lista.length;
+  const t = termos.find(i => i.nome === termSel), d = t && t.estado === "trab" && t.detalhe;
+  $q("termAberto").hidden = !t;
+  if(t) escreve($q("termOrdem"), t.nome + " · " + (d ? [parteDe(d), d.oid || d.titulo].filter(Boolean).join(" · ") : t.estado === "trab" ? "trabalhando" : "parado"));
+}
+function textoTerm(t){
+  const p = $q("termTexto"), novo = limpaTexto(t) || "Aguardando o PC";
+  if(p.textContent === novo) return;
+  const noFim = p.dataset.novo === "1" || p.scrollHeight - p.scrollTop - p.clientHeight < 40;       /* rola sozinho, a não ser que o dono tenha subido */
+  p.textContent = novo; p.dataset.novo = "";
+  if(noFim) p.scrollTop = p.scrollHeight;
+}
+function podeDigitar(){
+  const sim = pcRemoto();
+  $q("termEnvio").querySelectorAll("button,input").forEach(i => { i.disabled = !sim; });
+  if(!sim) situacao("Aguardando o PC para poder digitar", true);
+  else if($q("termSit").textContent.startsWith("Aguardando o PC para")) situacao("");
+}
+function situacao(t, ruim){ const s = $q("termSit"); s.classList.toggle("ruim", !!ruim); escreve(s, t); }
+function abreTerm(nome){
+  termSel = termSel === nome ? "" : nome; envio = null; situacao("");
+  const p = $q("termTexto"); p.textContent = "Carregando…"; p.dataset.novo = "1"; $q("termCampo").value = "";
+  desenhaAbas(); if(termSel){ podeDigitar(); vivoTerms(); }
+}
+async function vivoTerms(){
+  if(vendoTerm || !aberta()) return;
+  vendoTerm = true;
+  try{
+    /* o PC manda o texto mais depressa enquanto jarvis_olhando está no futuro */
+    await rest("jarvis_olhando?on_conflict=id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ id: 1, ate: new Date(Date.now() + 20000).toISOString() }) }).catch(() => {});
+    termos = (await rest("jarvis_abas?select=nome,estado,detalhe,atualizado_em&order=nome")) || [];
+    desenhaAbas();
+    const velho = termos.length && Date.now() - Math.max(...termos.map(t => new Date(t.atualizado_em).getTime() || 0)) > 120000;
+    $q("termHora").classList.toggle("velho", !!velho); escreve($q("termHora"), velho ? "sem notícia do PC" : "");
+    const nome = termSel;
+    if(nome){
+      podeDigitar();
+      const r = ((await rest("jarvis_abas?nome=eq." + encodeURIComponent(nome) + "&select=saida")) || [])[0];
+      if(nome === termSel) textoTerm(r && r.saida);
+      const meu = envio;
+      if(meu){
+        const e = ((await rest("jarvis_aovivo_eventos?id=eq." + meu.id + "&select=feito")) || [])[0];
+        if(envio === meu){
+          if(e && e.feito){ situacao("Enviado ✓ O PC recebeu. Veja o terminal acima."); envio = null; }
+          else if(Date.now() - meu.t > 15000){ situacao("Enviado, mas o PC ainda não pegou", true); }
+        }
+      }
+    }
+  }catch(e){ $q("termHora").classList.add("velho"); escreve($q("termHora"), "sem contato"); }
+  finally{ vendoTerm = false; }
+}
+let enviando = false;
+async function manda(ev){
+  if(enviando || !termSel || !pcRemoto()) return false;
+  enviando = true; situacao("Enviando…");
+  try{
+    const r = await rest("jarvis_aovivo_eventos", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({ eventos: [Object.assign({ terminal: termSel }, ev)] }) });
+    envio = r && r[0] ? { id: r[0].id, t: Date.now() } : null;
+    situacao("Enviado ✓"); $q("termTexto").dataset.novo = "1"; setTimeout(vivoTerms, 1200);
+    return true;
+  }catch(e){ situacao("Não enviou. Toque de novo.", true); return false; }
+  finally{ enviando = false; }
+}
+async function mandaCampo(){
+  const c = $q("termCampo"), t = c.value;
+  if(!t.trim()) return;
+  if(await manda({ t: "digitar", texto: t }) && c.value === t) c.value = "";
+}
+$q("termProntos").querySelectorAll("button").forEach(b => { b.onclick = () => manda(b.dataset.tecla ? { t: "tecla", tecla: b.dataset.tecla } : { t: "digitar", texto: b.dataset.texto }); });
+$q("termEnvia").onclick = mandaCampo;
+$q("termCampo").onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); mandaCampo(); } };
+$q("termEnvio").querySelectorAll("button").forEach(b => b.addEventListener("pointerdown", e => e.preventDefault()));    /* o teclado não fecha ao tocar nos botões */
+$q("termCampo").onfocus = () => { document.body.classList.add("digitando"); setTimeout(() => $q("termEnvio").scrollIntoView({ block: "end" }), 350); };
+$q("termCampo").onblur = () => document.body.classList.remove("digitando");
+
+/* tela cheia com zoom de pinça (o app trava o zoom do Safari, então é feito aqui) */
+(function(){
+  const z = $q("zoom"), img = $q("zoomImg"); let s = 1, x = 0, y = 0, ant = null, toque = 0, andou = false;
+  const aplica = () => {
+    s = Math.min(8, Math.max(1, s));
+    const mx = Math.max(0, (img.offsetWidth * s - z.clientWidth) / 2), my = Math.max(0, (img.offsetHeight * s - z.clientHeight) / 2);
+    x = Math.min(mx, Math.max(-mx, x)); y = Math.min(my, Math.max(-my, y));
+    img.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")";
+  };
+  const mede = l => { const a = l[0], b = l[1] || l[0]; return { n: l.length, x: (a.clientX + b.clientX) / 2 - z.clientWidth / 2, y: (a.clientY + b.clientY) / 2 - z.clientHeight / 2, d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) }; };
+  $q("vivoQuadro").onclick = () => { if(!quadroUrl) return; s = 1; x = y = 0; z.classList.add("on"); aplica(); };
+  $q("zoomFecha").onclick = () => z.classList.remove("on");
+  z.addEventListener("touchstart", e => { if(e.target.id === "zoomFecha") return; ant = mede(e.touches); andou = e.touches.length > 1; }, { passive: true });
+  z.addEventListener("touchmove", e => {
+    if(!ant) return;
+    e.preventDefault();
+    const m = mede(e.touches);
+    if(m.n === ant.n){
+      if(m.n > 1 && ant.d > 0){ const k = Math.min(8, Math.max(1, s * m.d / ant.d)) / s; x = m.x - (ant.x - x) * k; y = m.y - (ant.y - y) * k; s *= k; }
+      else { x += m.x - ant.x; y += m.y - ant.y; }
+      if(Math.abs(m.x - ant.x) + Math.abs(m.y - ant.y) > 3) andou = true;
+      aplica();
+    }
+    ant = m;
+  }, { passive: false });
+  z.addEventListener("touchend", e => {
+    if(e.touches.length){ ant = mede(e.touches); return; }
+    if(ant && !andou){ const t = Date.now(); if(t - toque < 300){ s = s > 1.1 ? 1 : 3; x = y = 0; aplica(); toque = 0; } else toque = t; }      /* dois toques: aproxima ou volta */
+    ant = null;
+  });
+})();
+
+let relogioVivo = null;
+function iniciaAoVivo(){
+  vivoImagem(); vivoTerms();
+  if(!relogioVivo) relogioVivo = setInterval(() => { vivoImagem(); vivoTerms(); }, 3000);
+}
+document.addEventListener("visibilitychange", () => {
+  if(document.hidden){ if(verEm) pedeImagem(false).catch(() => {}); return; }              /* tela fechada: o PC para de capturar */
+  setTimeout(() => { vivoImagem(); vivoTerms(); }, 300);
+});
+
 /* ---------- puxar a tela para baixo = atualizar ---------- */
 (function(){
   const rola = $q("rola"), aviso = $q("puxa"); let y0 = null, d = 0;
-  rola.addEventListener("touchstart", e => { y0 = rola.scrollTop <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null; d = 0; }, { passive: true });
+  rola.addEventListener("touchstart", e => { y0 = rola.scrollTop <= 0 && e.touches.length === 1 && !e.target.closest("#termAbas,#termTexto") ? e.touches[0].clientY : null; d = 0; }, { passive: true });
   rola.addEventListener("touchmove", e => {
     if(y0 === null) return;
     d = e.touches[0].clientY - y0;
