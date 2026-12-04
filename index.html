@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Jarvis</title>
-<link rel="manifest" href="manifest.webmanifest?v=v101">
-<link rel="apple-touch-icon" href="icone-v3-180.png?v=v101">
-<link rel="icon" href="icone-v3-192.png?v=v101">
+<link rel="manifest" href="manifest.webmanifest?v=v102">
+<link rel="apple-touch-icon" href="icone-v3-180.png?v=v102">
+<link rel="icon" href="icone-v3-192.png?v=v102">
 <link rel="apple-touch-startup-image" href="splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)">
@@ -85,6 +85,12 @@ body.semlogin #app,body.travado #app{visibility:hidden}
 .vazio{padding:40px 12px;text-align:center;font-size:16px;line-height:1.5;color:var(--apagado)}
 #cartoes:has(>.vazio:only-child){flex:1;justify-content:center}
 #rola{display:flex;flex-direction:column}
+#cameras{flex:none;margin-top:22px;text-align:center}
+#cameras h3{margin:0 2px 10px;font-size:15px;font-weight:600;color:var(--apagado);text-align:left}
+#cameras div{display:flex;gap:12px}
+#cameras a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;min-height:72px;border-radius:18px;background:var(--cartao);border:1px solid var(--borda);color:var(--texto);font-size:17px;font-weight:700;text-decoration:none}
+#cameras a:active{opacity:.6}
+#cameras small{display:block;margin-top:8px;font-size:12px;color:var(--apagado)}
 .proxima{padding:4px 12px;text-align:center;font-size:15px;line-height:1.5;color:var(--apagado);overflow-wrap:anywhere}
 #ligaAvisos{padding:7px 15px;border-radius:999px;background:var(--verde);border:1px solid var(--verde);color:#06210f;font-size:13px;font-weight:700}
 #ligaAvisos[hidden]{display:none}
@@ -145,6 +151,11 @@ body.semlogin #app,body.travado #app{visibility:hidden}
     <div id="semContato" role="status"><b>Sem contato com o PC</b><small id="semHora"></small></div>
     <div id="linhaResumo"><i class="bola" id="bolaTopo" aria-hidden="true" hidden></i><h1 id="resumo"></h1></div>
     <div id="cartoes"><div class="vazio">Carregando…</div></div>
+    <section id="cameras" aria-labelledby="camTitulo">
+      <h3 id="camTitulo">Câmeras</h3>
+      <div><a href="itms-apps://apps.apple.com/br/app/id1478264723">📹 Mibo Smart</a><a href="itms-apps://apps.apple.com/br/app/id1130153523">📹 iCSee</a></div>
+      <small>Abre a App Store. Lá, toque em “Abrir”.</small>
+    </section>
   </main>
   <footer id="pe">
     <section id="semana" aria-label="Limite da semana">
@@ -198,11 +209,11 @@ body.semlogin #app,body.travado #app{visibility:hidden}
   <button class="sec" id="travaSai" style="display:none">Entrar com e-mail e senha</button>
 </div></div>
 
-<script src="config.js?v=v101"></script>
+<script src="config.js?v=v102"></script>
 <script>
 
 /* ====== Jarvis iPhone: uma tela só de vistoria ====== */
-const VERSAO = "v101";
+const VERSAO = "v102";
 /* a versão vem de um lugar só: versao.json, pelo gerar.py */
 const CFG = window.JARVIS_CFG;
 /* v10.4: o iOS limpa o localStorage de PWA parada; a sessão, a chave do Face ID e a hora do último Face ID também ficam em IndexedDB e num cookie de longa duração (reserva). */
