@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Jarvis</title>
-<link rel="manifest" href="manifest.webmanifest?v=v100">
-<link rel="apple-touch-icon" href="icone-v3-180.png?v=v100">
-<link rel="icon" href="icone-v3-192.png?v=v100">
+<link rel="manifest" href="manifest.webmanifest?v=v101">
+<link rel="apple-touch-icon" href="icone-v3-180.png?v=v101">
+<link rel="icon" href="icone-v3-192.png?v=v101">
 <link rel="apple-touch-startup-image" href="splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)">
@@ -115,7 +115,7 @@ body.semlogin #app,body.travado #app{visibility:hidden}
 .pd .dica{margin-top:10px;font-size:16px;line-height:1.4;font-weight:700;color:var(--precisa);text-align:center}
 .pd [hidden]{display:none}
 .voltou{padding:14px 18px;border-radius:18px;border:1px solid var(--verde);background:rgba(74,222,128,.12);color:var(--verde);font-size:17px;font-weight:700;text-align:center}
-#cfgPC{padding:7px 15px;border-radius:999px;background:var(--livre);border:0;color:var(--texto);font-size:13px;font-weight:700}
+#cfgPC,#cfgSil{padding:7px 15px;border-radius:999px;background:var(--livre);border:0;color:var(--texto);font-size:13px;font-weight:700}
 /* Botão de falar */
 #btnFalar{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 20px);right:20px;width:64px;height:64px;border-radius:50%;background:var(--verde);border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(74,222,128,.4);z-index:50;cursor:pointer;transition:transform .15s}
 #btnFalar:active{transform:scale(.92)}
@@ -155,6 +155,7 @@ body.semlogin #app,body.travado #app{visibility:hidden}
     </section>
     <button id="ligaAvisos" hidden>🔔 Ligar avisos</button>
     <button id="cfgPC">⚙ AnyDesk</button>
+    <button id="cfgSil">🌙 Silêncio</button>
     <div id="rodapeVersao"></div>
   </footer>
   <button id="btnFalar" aria-label="Falar com Jarvis" hidden>
@@ -178,6 +179,17 @@ body.semlogin #app,body.travado #app{visibility:hidden}
   <button id="idSalva">Salvar</button>
   <button class="sec" id="idFecha">Voltar</button>
 </div></div>
+<div class="tela" id="telaSil"><div class="caixa">
+  <h2>Horário de silêncio</h2>
+  <p>Neste horário o PC não manda aviso. Ele fica guardado e chega quando o silêncio acabar. Para não ter silêncio, coloque a mesma hora nos dois.</p>
+  <p>Começa</p>
+  <input id="silDe" type="time">
+  <p>Termina</p>
+  <input id="silAte" type="time">
+  <div class="err" id="silErr"></div>
+  <button id="silSalva">Salvar</button>
+  <button class="sec" id="silFecha">Voltar</button>
+</div></div>
 <div class="tela" id="trava"><div class="caixa">
   <h2>Jarvis 🔒</h2>
   <p>App trancado.</p>
@@ -186,11 +198,11 @@ body.semlogin #app,body.travado #app{visibility:hidden}
   <button class="sec" id="travaSai" style="display:none">Entrar com e-mail e senha</button>
 </div></div>
 
-<script src="config.js?v=v100"></script>
+<script src="config.js?v=v101"></script>
 <script>
 
 /* ====== Jarvis iPhone: uma tela só de vistoria ====== */
-const VERSAO = "v100";
+const VERSAO = "v101";
 /* a versão vem de um lugar só: versao.json, pelo gerar.py */
 const CFG = window.JARVIS_CFG;
 /* v10.4: o iOS limpa o localStorage de PWA parada; a sessão, a chave do Face ID e a hora do último Face ID também ficam em IndexedDB e num cookie de longa duração (reserva). */
@@ -634,14 +646,31 @@ function puxa(){
   })().finally(() => { puxando = null; });
   return puxando;
 }
-/* ---------- aviso do próprio app (só: janela parou com erro / fila terminou). No iPhone, só no ícone da Tela de Início ---------- */
+/* ---------- aviso do próprio app (só "Precisa de você"). No iPhone, só no ícone da Tela de Início ---------- */
+/* (I2) horário de silêncio: vai para o PC junto da inscrição ("tela:<chave>|22:00-07:00"); no silêncio o PC nem envia */
+const silencio = () => { const v = ARM.get("jv_silencio"); return /^\d\d:\d\d-\d\d:\d\d$/.test(v || "") ? v : "22:00-07:00"; };
+const horaCurta = h => h.endsWith(":00") ? Number(h.slice(0, 2)) + "h" : h;
+function mostraSil(){ const [de, ate] = silencio().split("-"); $q("cfgSil").textContent = de === ate ? "🌙 Sem silêncio" : "🌙 Silêncio " + horaCurta(de) + "–" + horaCurta(ate); }
+mostraSil();
+idbGet("jv_silencio").then(v => { if(v && !ARM.get("jv_silencio")){ ARM.set("jv_silencio", v); mostraSil(); } });
+$q("cfgSil").onclick = () => { const [de, ate] = silencio().split("-"); $q("silDe").value = de; $q("silAte").value = ate; $q("silErr").textContent = ""; $q("telaSil").classList.add("on"); };
+$q("silFecha").onclick = () => $q("telaSil").classList.remove("on");
+$q("silSalva").onclick = async () => {
+  const de = $q("silDe").value.slice(0, 5), ate = $q("silAte").value.slice(0, 5);
+  if(!de || !ate){ $q("silErr").textContent = "Escolha as duas horas."; return; }
+  ARM.set("jv_silencio", de + "-" + ate); idbPut("jv_silencio", de + "-" + ate); mostraSil();
+  if(podeAvisar() && Notification.permission === "granted"){
+    try{ await inscreve(); }catch(e){ $q("silErr").textContent = "Não consegui avisar o PC. Toque em Salvar de novo."; return; }
+  }
+  $q("telaSil").classList.remove("on");
+};
 const podeAvisar = () => !!(CFG.vapid && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window);
 const b64u = s => Uint8Array.from(atob((s + "=".repeat((4 - s.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
 async function inscreve(){
   const reg = await navigator.serviceWorker.ready;
   const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(CFG.vapid) });
   const j = sub.toJSON();           /* "tela:" separa dos avisos antigos do servidor ("o PC caiu"), que o dono não quer */
-  await rest("jarvis_push?on_conflict=endpoint", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ endpoint: j.endpoint, p256dh: "tela:" + j.keys.p256dh, auth: j.keys.auth }) });
+  await rest("jarvis_push?on_conflict=endpoint", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ endpoint: j.endpoint, p256dh: "tela:" + j.keys.p256dh + "|" + silencio(), auth: j.keys.auth }) });
 }
 async function preparaAvisos(){
   const b = $q("ligaAvisos");
