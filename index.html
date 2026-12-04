@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Jarvis</title>
-<link rel="manifest" href="manifest.webmanifest?v=v99">
-<link rel="apple-touch-icon" href="icone-v3-180.png?v=v99">
-<link rel="icon" href="icone-v3-192.png?v=v99">
+<link rel="manifest" href="manifest.webmanifest?v=v100">
+<link rel="apple-touch-icon" href="icone-v3-180.png?v=v100">
+<link rel="icon" href="icone-v3-192.png?v=v100">
 <link rel="apple-touch-startup-image" href="splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)">
@@ -102,6 +102,20 @@ body.semlogin #app,body.travado #app{visibility:hidden}
 #semana .tres div:last-child{text-align:right}
 #semUltima{display:block;margin-top:4px;font-size:12px;color:var(--apagado)}
 #semUltima:empty{display:none}
+/* (I1) "Precisa de você": cartão vermelho no topo e botão que abre o AnyDesk */
+#precisa{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+#precisa:empty{display:none}
+.pd{padding:16px 18px;border-radius:20px;border:2px solid var(--vermelho);background:linear-gradient(180deg,rgba(248,113,113,.28),rgba(248,113,113,.08)),var(--cartao);cursor:pointer}
+.pd h2{font-size:22px;font-weight:800;color:var(--vermelho)}
+.pd .oque{margin-top:6px;font-size:19px;line-height:1.35;font-weight:700;overflow-wrap:break-word}
+.pd .onde{margin-top:4px;font-size:14px;color:var(--apagado);font-variant-numeric:tabular-nums}
+.pd .fazer{margin-top:10px;font-size:17px;line-height:1.4;overflow-wrap:break-word}
+.pd a{display:block;margin-top:12px;padding:15px;border-radius:14px;background:var(--vermelho);color:#2a0606;text-align:center;font-size:18px;font-weight:800;text-decoration:none}
+.pd a.sec{margin-top:10px;padding:11px;background:var(--livre);color:var(--texto);font-size:15px;font-weight:700}
+.pd .dica{margin-top:10px;font-size:16px;line-height:1.4;font-weight:700;color:var(--precisa);text-align:center}
+.pd [hidden]{display:none}
+.voltou{padding:14px 18px;border-radius:18px;border:1px solid var(--verde);background:rgba(74,222,128,.12);color:var(--verde);font-size:17px;font-weight:700;text-align:center}
+#cfgPC{padding:7px 15px;border-radius:999px;background:var(--livre);border:0;color:var(--texto);font-size:13px;font-weight:700}
 /* Botão de falar */
 #btnFalar{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 20px);right:20px;width:64px;height:64px;border-radius:50%;background:var(--verde);border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(74,222,128,.4);z-index:50;cursor:pointer;transition:transform .15s}
 #btnFalar:active{transform:scale(.92)}
@@ -127,6 +141,7 @@ body.semlogin #app,body.travado #app{visibility:hidden}
 <div id="app">
   <main id="rola">
     <div id="puxa">Puxe para atualizar</div>
+    <div id="precisa" role="alert"></div>
     <div id="semContato" role="status"><b>Sem contato com o PC</b><small id="semHora"></small></div>
     <div id="linhaResumo"><i class="bola" id="bolaTopo" aria-hidden="true" hidden></i><h1 id="resumo"></h1></div>
     <div id="cartoes"><div class="vazio">Carregando…</div></div>
@@ -139,6 +154,7 @@ body.semlogin #app,body.travado #app{visibility:hidden}
       <small id="semUltima"></small>
     </section>
     <button id="ligaAvisos" hidden>🔔 Ligar avisos</button>
+    <button id="cfgPC">⚙ AnyDesk</button>
     <div id="rodapeVersao"></div>
   </footer>
   <button id="btnFalar" aria-label="Falar com Jarvis" hidden>
@@ -154,6 +170,14 @@ body.semlogin #app,body.travado #app{visibility:hidden}
   <div class="err" id="loginErr"></div>
   <button id="entrar">Entrar</button>
 </div></div>
+<div class="tela" id="telaPC"><div class="caixa">
+  <h2>Abrir o PC</h2>
+  <p>Escreva uma vez o número do PC que aparece no AnyDesk. Ele fica só neste iPhone.</p>
+  <input id="idPC" type="text" placeholder="Número do PC no AnyDesk" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+  <div class="err" id="idErr"></div>
+  <button id="idSalva">Salvar</button>
+  <button class="sec" id="idFecha">Voltar</button>
+</div></div>
 <div class="tela" id="trava"><div class="caixa">
   <h2>Jarvis 🔒</h2>
   <p>App trancado.</p>
@@ -162,11 +186,11 @@ body.semlogin #app,body.travado #app{visibility:hidden}
   <button class="sec" id="travaSai" style="display:none">Entrar com e-mail e senha</button>
 </div></div>
 
-<script src="config.js?v=v99"></script>
+<script src="config.js?v=v100"></script>
 <script>
 
 /* ====== Jarvis iPhone: uma tela só de vistoria ====== */
-const VERSAO = "v99";
+const VERSAO = "v100";
 /* a versão vem de um lugar só: versao.json, pelo gerar.py */
 const CFG = window.JARVIS_CFG;
 /* v10.4: o iOS limpa o localStorage de PWA parada; a sessão, a chave do Face ID e a hora do último Face ID também ficam em IndexedDB e num cookie de longa duração (reserva). */
@@ -528,7 +552,49 @@ function trocaCartoes(box, visiveis, velho){
   });
   antigos.forEach(c => c.remove());
 }
+/* ---------- (I1) "Precisa de você": o PC manda em dados.precisa; o número do AnyDesk fica só neste iPhone (nunca no código nem em cookie) ---------- */
+const idPC = () => ARM.get("jv_anydesk") || "";
+idbGet("jv_anydesk").then(v => { if(v && !idPC()) ARM.set("jv_anydesk", v); });        /* o iOS limpou o localStorage: volta da reserva */
+function abreCfgPC(){ $q("idPC").value = idPC(); $q("idErr").textContent = ""; $q("telaPC").classList.add("on"); }
+$q("cfgPC").onclick = abreCfgPC;
+$q("idFecha").onclick = () => $q("telaPC").classList.remove("on");
+$q("idSalva").onclick = () => {
+  const v = $q("idPC").value.replace(/\s+/g, "");
+  if(v && !/^[A-Za-z0-9._@-]{3,64}$/.test(v)){ $q("idErr").textContent = "Confira o número: só letras, números e @."; return; }
+  ARM.set("jv_anydesk", v); idbPut("jv_anydesk", v);
+  $q("telaPC").classList.remove("on"); sigPrecisa = ""; precisa();
+};
+let sigPrecisa = "";
+function cartaoPrecisa(a){
+  const c = el("article", "pd"), id = idPC();
+  c.append(el("h2", null, "Precisa de você"), el("div", "oque", a.motivo), el("div", "onde"));
+  c.lastChild.dataset.desde = a.desde || ""; c.lastChild.dataset.onde = a.terminal || "";
+  if(a.fazer) c.append(el("div", "fazer", "O que fazer: " + a.fazer));
+  const abre = el("a", "abre", "ABRIR O PC"), dica = el("div", "dica"), so = el("a", "sec", "Só abrir o AnyDesk");
+  abre.href = id ? "anydesk:" + id : "#"; so.href = "anydesk:"; dica.hidden = so.hidden = true;
+  const mostra = () => { dica.textContent = "No AnyDesk, toque no PC xuxu. Se ele não abrir, toque no ícone do AnyDesk."; dica.hidden = so.hidden = false; };
+  abre.onclick = e => { e.stopPropagation(); if(!idPC()){ e.preventDefault(); abreCfgPC(); return; } mostra(); };
+  so.onclick = e => { e.stopPropagation(); };
+  c.onclick = () => abre.click();                     /* tocar em qualquer lugar do cartão = abrir o PC */
+  c.append(abre, dica, so);
+  return c;
+}
+function precisa(){
+  const p = (linhaJan && linhaJan.dados && linhaJan.dados.precisa) || {}, avisos = Array.isArray(p.avisos) ? p.avisos : [];
+  const voltou = !avisos.length && p.voltou && Date.now() / 1000 - p.voltou < 3600 ? p.voltou : 0;
+  const sig = JSON.stringify([avisos, voltou]), box = $q("precisa");
+  if(sig !== sigPrecisa){                             /* só refaz quando muda: o botão não some debaixo do dedo */
+    sigPrecisa = sig;
+    box.replaceChildren(...avisos.map(cartaoPrecisa));
+    if(voltou) box.append(el("div", "voltou", "✓ Voltou a rodar " + quando(voltou * 1000)));
+  }
+  box.querySelectorAll(".onde").forEach(d => {
+    const s = d.dataset.desde ? Math.max(0, Math.floor(Date.now() / 1000 - d.dataset.desde)) : null;
+    escreve(d, [d.dataset.onde ? "Terminal " + d.dataset.onde : "", s === null ? "" : "parado há " + haQuanto(s)].filter(Boolean).join(" · "));
+  });
+}
 function desenha(){
+  precisa();
   const lista = linhaJan && linhaJan.dados && Array.isArray(linhaJan.dados.janelas) ? linhaJan.dados.janelas : null;
   const velho = tentei && (falhou || idade(linhaJan) > VALE);
   $q("semContato").classList.toggle("on", velho);
