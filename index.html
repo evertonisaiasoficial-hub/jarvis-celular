@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Jarvis</title>
-<link rel="manifest" href="manifest.webmanifest?v=v115">
-<link rel="apple-touch-icon" href="icone-v3-180.png?v=v115">
-<link rel="icon" href="icone-v3-192.png?v=v115">
+<link rel="manifest" href="manifest.webmanifest?v=v116">
+<link rel="apple-touch-icon" href="icone-v3-180.png?v=v116">
+<link rel="icon" href="icone-v3-192.png?v=v116">
 <link rel="apple-touch-startup-image" href="splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)">
@@ -267,6 +267,15 @@ body.digitando #pe,body.digitando #btnFalar,body.digitando #transcrito{display:n
 .caixa button{width:100%;padding:15px;border-radius:14px;border:0;background:var(--verde);color:#06210f;font-size:17px;font-weight:700}
 .caixa button.sec{margin-top:10px;background:var(--livre);color:var(--texto);font-size:15px}
 .caixa .err{min-height:20px;margin-bottom:8px;font-size:13px;color:var(--vermelho)}
+/* (YX2) Modo ligação: tela cheia, limpa (estilo Apple) */
+#telaLig{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;background:var(--fundo);padding:24px;gap:14px;text-align:center}
+#telaLig.on{display:flex}
+#ligBola{width:96px;height:96px;border-radius:50%;background:var(--cartao);border:2px solid var(--borda);display:flex;align-items:center;justify-content:center}
+#ligBola.on{border-color:var(--verde);animation:pulsoGrav 1.6s ease-in-out infinite}
+#ligBola svg{width:44px;height:44px;fill:var(--texto)}
+#ligEstado{font-size:18px;font-weight:700;color:var(--texto)}
+#ligFala{font-size:15px;color:var(--apagado);max-width:340px;line-height:1.5;white-space:pre-line}
+#ligDesliga{margin-top:24px;padding:14px 28px;border-radius:18px;border:0;background:var(--vermelho);color:#fff;font-size:16px;font-weight:700}
 </style></head>
 <body>
 
@@ -333,6 +342,12 @@ body.digitando #pe,body.digitando #btnFalar,body.digitando #transcrito{display:n
   </button>
   <div id="transcrito"><div class="label">Transcrito:</div><span id="txtTranscrito"></span></div>
 </div>
+<div id="telaLig">
+  <div id="ligBola"><svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg></div>
+  <div id="ligEstado"></div>
+  <div id="ligFala"></div>
+  <button id="ligDesliga">Desligar</button>
+</div>
 <div id="termDetalhe">
   <div id="tdTopo"><button id="tdVoltar">← Voltar</button><div id="tdTitulo"></div></div>
   <div id="tdLista"></div>
@@ -374,11 +389,11 @@ body.digitando #pe,body.digitando #btnFalar,body.digitando #transcrito{display:n
   <button class="sec" id="travaSai" style="display:none">Entrar com e-mail e senha</button>
 </div></div>
 
-<script src="config.js?v=v115"></script>
+<script src="config.js?v=v116"></script>
 <script>
 
 /* ====== Jarvis iPhone: tela inicial com barra de navegação (YF) ====== */
-const VERSAO = "v115";
+const VERSAO = "v116";
 /* (YF) Navegação por abas: atualizacao, silencio, cuidai, jarvis, anydesk */
 let yfAba = "atualizacao";
 function yfTroca(aba){
@@ -681,6 +696,89 @@ async function enviarAudio(blob){
   mostraFala(texto, "(sem resposta do PC)");
 }
 
+/* ---------- (YX2) Modo ligação: ?ligar=1 abre já ouvindo; a fala vai ao PC e a resposta volta por voz.
+   O cérebro é o VibeGO (lado do PC); nunca a conta do dono. ---------- */
+let ligModo = false, ligRec = null, ligChunks = [], ligNivel = 0.05;
+function ligEstado(t){ escreve($q("ligEstado"), t || ""); }
+async function ligacaoInicia(){
+  if(ligModo) return;
+  ligModo = true;
+  $q("telaLig").classList.add("on");
+  ligEstado("Pedindo o microfone…");
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ ligEstado("Seu navegador não suporta microfone."); return; }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    ligRec = new MediaRecorder(stream);
+    ligRec.ondataavailable = e => { if(e.data.size > 0) ligChunks.push(e.data); };
+    ligRec.onstop = async () => {
+      const blob = new Blob(ligChunks, { type: ligRec.mimeType || "audio/mp4" });
+      ligChunks = [];
+      if(ligModo && blob.size >= 1000) await ligacaoEnvia(blob);
+      if(ligModo) ligacaoOuve();
+    };
+    ligacaoOuve();
+  }catch(e){
+    ligEstado("Permissão de microfone negada. Libere em Ajustes > Safari > Microfone.");
+  }
+}
+function ligacaoOuve(){
+  if(!ligModo || !ligRec || ligRec.state === "recording") return;
+  ligChunks = []; ligRec.start();
+  $q("ligBola").classList.add("on");
+  ligEstado("Ouvindo… fale quando quiser");
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const an = ctx.createAnalyser(); an.fftSize = 256;
+  ctx.createMediaStreamSource(ligRec.stream).connect(an);
+  const dados = new Uint8Array(an.frequencyBinCount);
+  let falou = false, t0 = Date.now(), tSil = 0;
+  const tick = () => {
+    if(!ligModo || ligRec.state !== "recording"){ try{ ctx.close(); }catch(e){} return; }
+    an.getByteFrequencyData(dados);
+    const avg = dados.reduce((a,b)=>a+b,0)/dados.length;
+    if(avg > ligNivel * 255){ falou = true; tSil = 0; }
+    else if(falou && !tSil){ tSil = Date.now(); }
+    if((falou && tSil && Date.now() - tSil > 1200) || Date.now() - t0 > 15000){ try{ ligRec.stop(); }catch(e){} try{ ctx.close(); }catch(e){} return; }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+async function ligacaoEnvia(blob){
+  ligEstado("Enviando ao PC…"); $q("ligBola").classList.remove("on");
+  let id = 0;
+  try{ const r = await rest("jarvis_audio", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({ mime: blob.type || "audio/mp4", b64: await blobB64(blob) }) }); id = (r && r[0] && r[0].id) || 0; }catch(e){}
+  if(!id){ ligEstado("Não consegui enviar. Fale de novo."); return; }
+  ligEstado("O PC está ouvindo…");
+  let texto = null, erro = "";
+  for(const t0 = Date.now(); Date.now() - t0 < 60000; ){
+    await espera(1500);
+    try{ const r = ((await rest("jarvis_audio?select=estado,texto,erro&id=eq." + id)) || [])[0];
+      if(r && r.estado === "pronto"){ texto = String(r.texto || "").trim(); break; }
+      if(r && r.estado === "erro"){ erro = r.erro || "erro"; break; } }catch(e){}
+  }
+  if(!texto){ ligEstado(erro ? "Não entendi. Fale de novo." : "O PC não respondeu. Confira se ele está ligado."); return; }
+  ligEstado("Pensando…");
+  for(const t0 = Date.now(); Date.now() - t0 < 90000; ){
+    await espera(2000);
+    try{ const r = ((await rest("jarvis_conversa?select=texto&chave=eq.voz-" + id + "&limit=1")) || [])[0];
+      if(r && r.texto){ ligacaoFala(texto, r.texto); return; } }catch(e){}
+  }
+  ligacaoFala(texto, "(sem resposta do PC)");
+}
+function ligacaoFala(pergunta, resposta){
+  escreve($q("ligFala"), "Você: " + pergunta + "\nJarvis: " + resposta);
+  ligEstado("");
+  try{ const u = new SpeechSynthesisUtterance(resposta); u.lang = "pt-BR"; speechSynthesis.speak(u); }catch(e){}
+}
+$q("ligDesliga").onclick = () => {
+  ligModo = false;
+  try{ if(ligRec && ligRec.state !== "inactive") ligRec.stop(); }catch(e){}
+  try{ if(ligRec && ligRec.stream) ligRec.stream.getTracks().forEach(t => t.stop()); }catch(e){}
+  try{ speechSynthesis.cancel(); }catch(e){}
+  $q("ligBola").classList.remove("on");
+  $q("telaLig").classList.remove("on");
+  try{ history.replaceState(null, "", location.pathname); }catch(e){}
+};
+
 function mostraErroMicrofone(msg){
   const errDiv = el("div", "caixa");
   errDiv.innerHTML = `<h2>Microfone</h2><p>${msg}</p>`;
@@ -941,6 +1039,7 @@ $q("ligaAvisos").onclick = async () => {
 let relogio = null;
 function comeca(){
   desenha(); puxa().then(iniciaAoVivo); preparaAvisos();                       /* I5: sem initGravacao(): o botão saiu e o iPhone não pede o microfone */
+  try{ if(new URLSearchParams(location.search).get("ligar")) ligacaoInicia(); }catch(e){}   /* (YX2) link ?ligar=1 abre já no modo ligação */
   if(!relogio){
     relogio = setInterval(() => { if(!document.hidden) puxa(); }, 5000);
     setInterval(() => { if(!document.hidden) desenha(); }, 1000);          /* conta os segundos e troca a situação sozinho; só refaz cartão que mudou */
