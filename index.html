@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Jarvis</title>
-<link rel="manifest" href="manifest.webmanifest?v=v106">
-<link rel="apple-touch-icon" href="icone-v3-180.png?v=v106">
-<link rel="icon" href="icone-v3-192.png?v=v106">
+<link rel="manifest" href="manifest.webmanifest?v=v115">
+<link rel="apple-touch-icon" href="icone-v3-180.png?v=v115">
+<link rel="icon" href="icone-v3-192.png?v=v115">
 <link rel="apple-touch-startup-image" href="splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)">
@@ -96,6 +96,27 @@ body.semlogin #app,body.travado #app{visibility:hidden}
 #ligaAvisos[hidden]{display:none}
 #rodapeVersao{flex:1 0 100%;order:9;text-align:center;font-size:12px;color:var(--apagado);font-variant-numeric:tabular-nums}
 #rodapeVersao.semsinal{color:var(--alerta);font-weight:700}
+/* (YF) Chavinhas Cuida Aí / Jarvis exclusivas */
+#chavesYF{display:flex;gap:10px;margin-bottom:14px}
+.chaveYF{flex:1;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:18px;background:var(--cartao);border:2px solid var(--borda);cursor:pointer;transition:border-color .2s,background .2s}
+.chaveYF.on{border-color:var(--verde);background:linear-gradient(180deg,rgba(74,222,128,.12),rgba(74,222,128,.03)),var(--cartao)}
+.chaveYF .cyLabel{font-size:16px;font-weight:700;color:var(--texto)}
+.chaveYF .cyBola{width:44px;height:26px;border-radius:13px;background:var(--livre);position:relative;transition:background .2s}
+.chaveYF.on .cyBola{background:var(--verde)}
+.chaveYF .cyBola::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.chaveYF.on .cyBola::after{transform:translateX(18px)}
+/* (YF) Barra de navegação inferior fixa */
+#barraNav{flex:0 0 auto;display:flex;gap:4px;padding:6px 10px calc(env(safe-area-inset-bottom) + 6px);background:var(--cartao);border-top:1px solid var(--borda)}
+#barraNav button{flex:1;min-width:0;padding:10px 2px;border-radius:12px;border:0;background:transparent;color:var(--apagado);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .2s,background .2s}
+#barraNav button svg{width:22px;height:22px;fill:currentColor}
+#barraNav button.ativo{color:var(--verde);background:rgba(74,222,128,.1)}
+#barraNav button:active{opacity:.7}
+/* Telas controladas pela barra: só a ativa aparece */
+.telaYF{display:none}
+.telaYF.on{display:block}
+/* Esconde o footer antigo quando a barra YF está ativa */
+body.yf-nav #pe{display:none}
+body.yf-nav #app{padding-bottom:0}
 #pe{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 16px calc(env(safe-area-inset-bottom) + 6px)}
 #semana{flex:1 0 100%;padding:11px 16px;border-radius:18px;background:var(--cartao);border:1px solid var(--borda)}
 #semana h3{font-size:12px;font-weight:600;color:var(--apagado)}
@@ -156,7 +177,42 @@ body.semlogin #app,body.travado #app{visibility:hidden}
 #zoom img{max-width:100%;max-height:100%;transform-origin:center;will-change:transform}
 #zoomFecha{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:14px;padding:11px 18px;border-radius:999px;border:0;background:rgba(48,50,56,.9);color:#fff;font-size:16px;font-weight:700}
 #zoomHora{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 10px);text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none}
-#termAbas{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+/* (XI) Grade de terminais bonitos: cartões pequenos, centralizados, clean */
+#gradeTerms{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:4px 0}
+.termCard{position:relative;padding:12px 10px;border-radius:16px;background:var(--cartao);border:2px solid var(--livre);text-align:center;cursor:pointer;transition:border-color .2s,transform .1s}
+.termCard:active{transform:scale(.97)}
+.termCard.amarelo{border-color:var(--amarelo);background:linear-gradient(180deg,rgba(250,204,21,.12),rgba(250,204,21,.02)),var(--cartao)}
+.termCard.azul{border-color:var(--azul);background:linear-gradient(180deg,rgba(96,165,250,.12),rgba(96,165,250,.02)),var(--cartao)}
+.termCard.vermelho{border-color:var(--vermelho);background:linear-gradient(180deg,rgba(248,113,113,.12),rgba(248,113,113,.02)),var(--cartao)}
+.termCard .tcNome{font-size:14px;font-weight:700;color:var(--texto);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.termCard .tcOrdem{font-size:11px;font-weight:600;color:var(--apagado);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+.termCard .tcPasso{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.termCard.amarelo .tcPasso{color:var(--amarelo)}
+.termCard.azul .tcPasso{color:var(--azul)}
+.termCard.vermelho .tcPasso{color:var(--vermelho)}
+.termCard .tcBola{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%}
+.termCard.amarelo .tcBola{background:var(--amarelo);box-shadow:0 0 6px var(--amarelo)}
+.termCard.vermelho .tcBola{background:var(--vermelho);box-shadow:0 0 6px var(--vermelho)}
+.termCard.azul .tcBola{background:var(--azul)}
+/* Faixa PowerShell ao vivo embaixo do cartão */
+.termCard .tcShell{margin-top:8px;height:28px;border-radius:8px;background:#000;overflow:hidden;font:10px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#aaa;white-space:pre;padding:4px 6px;text-align:left;opacity:.8}
+/* Tela de detalhes do terminal (ao tocar no cartão) */
+#termDetalhe{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;background:var(--fundo);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#termDetalhe.on{display:flex}
+#tdTopo{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--borda)}
+#tdVoltar{padding:8px 14px;border-radius:12px;border:0;background:var(--livre);color:var(--texto);font-size:15px;font-weight:700}
+#tdTitulo{flex:1;min-width:0;font-size:17px;font-weight:700;color:var(--texto);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tdLista{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px}
+.tdItem{padding:12px 14px;border-radius:14px;background:var(--cartao);border:1px solid var(--borda);margin-bottom:8px}
+.tdItem .tdiSit{font-size:13px;font-weight:700;margin-bottom:2px}
+.tdItem .tdiSit.feito{color:var(--amarelo)}
+.tdItem .tdiSit.pendente{color:var(--azul)}
+.tdItem .tdiSit.erro{color:var(--vermelho)}
+.tdItem .tdiTexto{font-size:14px;line-height:1.4;color:var(--texto);overflow-wrap:anywhere}
+.tdItem .tdiHora{margin-top:4px;font-size:11px;color:var(--apagado);font-variant-numeric:tabular-nums}
+#tdShell{flex:0 0 auto;max-height:180px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 16px;background:#000;border-top:1px solid var(--borda);font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#ccc;white-space:pre-wrap;overflow-wrap:anywhere}
+/* Abas antigas (mantidas para compatibilidade, escondidas quando grade ativa) */
+#termAbas{display:none;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .aba{flex:0 0 164px;min-width:0;text-align:left;padding:10px 12px;border-radius:14px;background:var(--cartao);border:2px solid var(--livre);color:var(--texto)}
 .aba b,.aba span,.aba small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .aba b{font-size:15px;font-weight:700}
@@ -169,7 +225,19 @@ body.semlogin #app,body.travado #app{visibility:hidden}
 #termAberto{margin-top:10px}
 #termAberto[hidden],#termVazio[hidden]{display:none}
 #termOrdem{margin:0 2px 8px;font-size:13px;line-height:1.4;color:var(--apagado);overflow-wrap:anywhere}
-#termTexto{height:300px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px;border-radius:14px;background:#000;border:1px solid var(--borda);font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+#termTexto{height:300px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px;border-radius:14px;background:#000;border:1px solid var(--borda);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;color:#e0e0e0}
+/* (I8) cores ANSI para espelhar o PowerShell de verdade */
+.ansi-bright{font-weight:700}.ansi-dim{opacity:.7}
+.ansi-fg-black{color:#1a1a1a}.ansi-fg-red{color:#f87171}.ansi-fg-green{color:#4ade80}.ansi-fg-yellow{color:#facc15}
+.ansi-fg-blue{color:#60a5fa}.ansi-fg-magenta{color:#c4b5fd}.ansi-fg-cyan{color:#22d3ee}.ansi-fg-white{color:#e0e0e0}
+.ansi-fg-bright-black{color:#6b7280}.ansi-fg-bright-red{color:#fca5a5}.ansi-fg-bright-green{color:#86efac}
+.ansi-fg-bright-yellow{color:#fde68a}.ansi-fg-bright-blue{color:#93c5fd}.ansi-fg-bright-magenta{color:#ddd6fe}
+.ansi-fg-bright-cyan{color:#67e8f9}.ansi-fg-bright-white{color:#fff}
+.ansi-bg-black{background:#1a1a1a}.ansi-bg-red{background:#7f1d1d}.ansi-bg-green{background:#14532d}
+.ansi-bg-yellow{background:#713f12}.ansi-bg-blue{background:#1e3a5f}.ansi-bg-magenta{background:#4c1d95}
+.ansi-bg-cyan{background:#164e63}.ansi-bg-white{background:#e0e0e0}
+#termMudou{margin-top:6px;font-size:12px;font-weight:600;color:var(--apagado);text-align:right;font-variant-numeric:tabular-nums}
+#termMudou.travado{color:var(--vermelho);font-weight:700}
 #termProntos{display:flex;gap:6px;margin-top:8px}
 #termProntos button{flex:1;min-width:0;min-height:44px;padding:0 4px;border-radius:12px;border:0;background:var(--livre);color:var(--texto);font-size:15px;font-weight:700}
 #termLinha{display:flex;gap:8px;margin-top:8px}
@@ -205,6 +273,10 @@ body.digitando #pe,body.digitando #btnFalar,body.digitando #transcrito{display:n
 <div id="app">
   <main id="rola">
     <div id="puxa">Puxe para atualizar</div>
+    <div id="chavesYF">
+      <div class="chaveYF" data-chave="cuidai" role="switch" aria-checked="false" tabindex="0"><span class="cyLabel">Cuida Aí</span><span class="cyBola"></span></div>
+      <div class="chaveYF" data-chave="jarvis" role="switch" aria-checked="false" tabindex="0"><span class="cyLabel">Jarvis</span><span class="cyBola"></span></div>
+    </div>
     <div id="precisa" role="alert"></div>
     <div id="pergs" role="alert"></div>
     <div id="semContato" role="status"><b>Sem contato com o PC</b><small id="semHora"></small></div>
@@ -215,11 +287,13 @@ body.digitando #pe,body.digitando #btnFalar,body.digitando #transcrito{display:n
     </section>
     <section class="bloco" id="terms" aria-label="Terminais do Jarvis">
       <h3>Terminais <small id="termHora"></small></h3>
-      <div id="termAbas"></div>
+      <div id="gradeTerms"></div>
       <div id="termVazio">Aguardando o PC</div>
+      <div id="termAbas"></div>
       <div id="termAberto" hidden>
         <div id="termOrdem"></div>
         <pre id="termTexto"></pre>
+        <div id="termMudou"></div>
         <div id="termEnvio">
           <div id="termProntos"><button data-tecla="enter">Enter</button><button data-tecla="esc">Esc</button><button data-texto="1">1</button><button data-texto="2">2</button><button data-texto="/login">/login</button></div>
           <div id="termLinha"><input id="termCampo" type="text" placeholder="Escreva para o terminal" autocapitalize="none" autocomplete="off" enterkeyhint="send" maxlength="2000"><button id="termEnvia">Enviar</button></div>
@@ -243,16 +317,26 @@ body.digitando #pe,body.digitando #btnFalar,body.digitando #transcrito{display:n
       <small id="semUltima"></small>
     </section>
     <button id="ligaAvisos" hidden>🔔 Ligar avisos</button>
-    <a id="abrePC" href="anydesk:">ABRIR O PC</a>
-    <button id="cfgPC" aria-label="Número do PC no AnyDesk">⚙</button>
-    <div id="dicaPC" role="status" hidden>No AnyDesk, toque no PC xuxu. Se ele não abrir, toque no ícone do AnyDesk.</div>
+    <button id="cfgPC" aria-label="Configurações do PC">⚙</button>
     <button id="cfgSil">🌙 Silêncio</button>
     <div id="rodapeVersao"></div>
   </footer>
+  <nav id="barraNav">
+    <button data-yf="atualizacao" class="ativo" aria-label="Atualização"><svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4c-4.42 0-8 3.58-8 8s3.58 8 8 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><span>Atualizar</span></button>
+    <button data-yf="silencio" aria-label="Modo silêncio"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg><span>Silêncio</span></button>
+    <button data-yf="cuidai" aria-label="Cuida Aí"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>Cuida Aí</span></button>
+    <button data-yf="jarvis" aria-label="Jarvis"><svg viewBox="0 0 24 24"><path d="M4 6h18V4H4c-1.1 0-2 .9-2 2v11H0v3h14v-3H4V6zm19 2h-6c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h6c.55 0 1-.45 1-1V9c0-.55-.45-1-1-1zm-1 9h-4v-7h4v7z"/></svg><span>Jarvis</span></button>
+    <button data-yf="anydesk" aria-label="AnyDesk PC"><svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg><span>PC</span></button>
+  </nav>
   <button id="btnFalar" aria-label="Falar com Jarvis" hidden>
     <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
   </button>
   <div id="transcrito"><div class="label">Transcrito:</div><span id="txtTranscrito"></span></div>
+</div>
+<div id="termDetalhe">
+  <div id="tdTopo"><button id="tdVoltar">← Voltar</button><div id="tdTitulo"></div></div>
+  <div id="tdLista"></div>
+  <div id="tdShell"></div>
 </div>
 <div id="zoom"><img id="zoomImg" alt="Cuida Aí ampliado"><button id="zoomFecha">Fechar</button><div id="zoomHora"></div></div>
 <div class="tela" id="login"><div class="caixa">
@@ -290,11 +374,80 @@ body.digitando #pe,body.digitando #btnFalar,body.digitando #transcrito{display:n
   <button class="sec" id="travaSai" style="display:none">Entrar com e-mail e senha</button>
 </div></div>
 
-<script src="config.js?v=v106"></script>
+<script src="config.js?v=v115"></script>
 <script>
 
-/* ====== Jarvis iPhone: uma tela só de vistoria ====== */
-const VERSAO = "v106";
+/* ====== Jarvis iPhone: tela inicial com barra de navegação (YF) ====== */
+const VERSAO = "v115";
+/* (YF) Navegação por abas: atualizacao, silencio, cuidai, jarvis, anydesk */
+let yfAba = "atualizacao";
+function yfTroca(aba){
+  yfAba = aba;
+  document.body.classList.add("yf-nav");
+  document.querySelectorAll("#barraNav button").forEach(b => b.classList.toggle("ativo", b.dataset.yf === aba));
+  /* Atualização = tela principal existente (rola) */
+  $q("rola").style.display = aba === "atualizacao" ? "" : "none";
+  /* Silêncio abre a tela de configuração já existente */
+  if(aba === "silencio"){ $q("cfgSil").click(); }
+  /* Cuida Aí: mostra seção ao vivo */
+  const blocoCuidai = $q("aoVivo");
+  if(blocoCuidai) blocoCuidai.style.display = (aba === "cuidai" || aba === "atualizacao") ? "" : "none";
+  /* Jarvis: mostra terminais */
+  const blocoTerms = $q("terms");
+  if(blocoTerms) blocoTerms.style.display = (aba === "jarvis" || aba === "atualizacao") ? "" : "none";
+  /* AnyDesk: abre direto a conexão salva (esquema anydesk://). Sem ID: abre tela de configurar. */
+  if(aba === "anydesk"){
+    const id = idPC();
+    if(id){
+      /* Tenta abrir direto; se o iOS pedir permissão, usa o atalho salvo do AnyDesk */
+      location.href = "anydesk://" + id;
+    } else {
+      abreCfgPC();
+    }
+    /* volta para a aba anterior após tentar abrir */
+    setTimeout(() => yfTroca(yfAba === "anydesk" ? "atualizacao" : yfAba), 800);
+  }
+}
+/* (YF) Chavinhas Cuida Aí / Jarvis: exclusivas (ligar uma desliga a outra; nenhuma = tela inicial) */
+let yfChave = ""; /* "", "cuidai" ou "jarvis" */
+function yfChaveTroca(nome){
+  const nova = yfChave === nome ? "" : nome; /* toca de novo = desliga */
+  yfChave = nova;
+  document.querySelectorAll("#chavesYF .chaveYF").forEach(c => {
+    const on = c.dataset.chave === nova;
+    c.classList.toggle("on", on);
+    c.setAttribute("aria-checked", on ? "true" : "false");
+  });
+  const blocoCuidai = $q("aoVivo"), blocoTerms = $q("terms"), blocoSemana = $q("semana");
+  const blocosExtras = [$q("linhaResumo"), $q("cartoes"), $q("cameras")];
+  if(!nova){
+    /* Nenhuma ligada: tela inicial (tudo visível) */
+    if(blocoCuidai) blocoCuidai.style.display = "";
+    if(blocoTerms) blocoTerms.style.display = "";
+    if(blocoSemana) blocoSemana.style.display = "";
+    blocosExtras.forEach(b => { if(b) b.style.display = ""; });
+  } else if(nova === "cuidai"){
+    /* Só Cuida Aí ao vivo */
+    if(blocoCuidai) blocoCuidai.style.display = "";
+    if(blocoTerms) blocoTerms.style.display = "none";
+    if(blocoSemana) blocoSemana.style.display = "none";
+    blocosExtras.forEach(b => { if(b) b.style.display = "none"; });
+  } else { /* jarvis: painel ao vivo (terminais + limite) */
+    if(blocoCuidai) blocoCuidai.style.display = "none";
+    if(blocoTerms) blocoTerms.style.display = "";
+    if(blocoSemana) blocoSemana.style.display = "";
+    blocosExtras.forEach(b => { if(b) b.style.display = "none"; });
+  }
+}
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("#barraNav button[data-yf]").forEach(b => {
+    b.onclick = () => yfTroca(b.dataset.yf);
+  });
+  document.querySelectorAll("#chavesYF .chaveYF").forEach(c => {
+    c.onclick = () => yfChaveTroca(c.dataset.chave);
+    c.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); yfChaveTroca(c.dataset.chave); } };
+  });
+});
 /* a versão vem de um lugar só: versao.json, pelo gerar.py */
 const CFG = window.JARVIS_CFG;
 /* v10.4: o iOS limpa o localStorage de PWA parada; a sessão, a chave do Face ID e a hora do último Face ID também ficam em IndexedDB e num cookie de longa duração (reserva). */
@@ -837,8 +990,153 @@ async function vivoImagem(){
   finally{ vendoImg = false; horaVivo(); }
 }
 
+/* ---------- (XI) Grade de terminais bonitos: cartões pequenos com faixa PowerShell ---------- */
+let sigGrade = "";
+const corSit = s => s === "trab" || s === "test" ? "amarelo" : s === "erro" || s === "parado" ? "vermelho" : "azul";
+function desenhaGrade(){
+ const lista = termos.slice().sort((a, b) => (b.estado === "trab") - (a.estado === "trab") || a.nome.localeCompare(b.nome));
+ const velho = termos.length && Date.now() - Math.max(...termos.map(t => new Date(t.atualizado_em).getTime() || 0)) > 120000;
+ $q("termHora").classList.toggle("velho", !!velho); escreve($q("termHora"), velho ? "sem notícia do PC" : "");
+ const sig = JSON.stringify(lista.map(t => {
+ const d = t.detalhe || {};
+ return [t.nome, t.estado, d.titulo || d.oid || "", d.n || 0, d.passo_n || d.f || 0, (t.saida_ansi || t.saida || "").slice(-80)];
+ }));
+ if(sig === sigGrade) return;
+ sigGrade = sig;
+ const box = $q("gradeTerms");
+ $q("termVazio").hidden = !!lista.length;
+ if(!lista.length){ box.replaceChildren(); return; }
+ box.replaceChildren(...lista.map(t => {
+ const d = t.detalhe || {}, sit = t.estado || "parado", cor = corSit(sit);
+ const c = el("div", "termCard " + cor);
+ c.dataset.nome = t.nome;
+ const bola = el("div", "tcBola");
+ if(sit === "trab" || sit === "test") bola.style.animation = "pulso 1.6s ease-in-out infinite";
+ c.append(el("div", "tcNome", t.nome));
+ const ordemTxt = d.titulo || d.oid || (sit === "trab" ? "Trabalhando" : sit === "parado" ? "Parado" : "");
+ if(ordemTxt) c.append(el("div", "tcOrdem", ordemTxt));
+ if(d.n > 0){
+ const passo = Math.min(d.passo_n || d.f || 0, d.n);
+ c.append(el("div", "tcPasso", passo + "/" + d.n));
+ } else {
+ c.append(el("div", "tcPasso", sit === "trab" ? "⚡" : sit === "erro" ? "✗" : "—"));
+ }
+ c.append(bola);
+ const shellTxt = limpaTexto(t.saida_ansi || t.saida || "").split("\n").slice(-2).join("\n");
+ if(shellTxt) c.append(el("div", "tcShell", shellTxt));
+ c.onclick = () => abreDetalhe(t.nome);
+ return c;
+ }));
+}
+/* Tela de detalhes: lista de tarefas + faixa PowerShell ao vivo */
+let detalheNome = "", sigDetalhe = "";
+function abreDetalhe(nome){
+ detalheNome = nome;
+ $q("tdTitulo").textContent = nome;
+ $q("termDetalhe").classList.add("on");
+ sigDetalhe = "";
+ atualizaDetalhe();
+}
+$q("tdVoltar").onclick = () => { detalheNome = ""; $q("termDetalhe").classList.remove("on"); };
+async function atualizaDetalhe(){
+ if(!detalheNome || !$q("termDetalhe").classList.contains("on")) return;
+ try{
+ await rest("jarvis_olhando?on_conflict=id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ id: 1, ate: new Date(Date.now() + 20000).toISOString() }) }).catch(() => {});
+ const r = ((await rest("jarvis_abas?nome=eq." + encodeURIComponent(detalheNome) + "&select=nome,estado,detalhe,saida,saida_ansi,saida_em,atualizado_em")) || [])[0];
+ if(!r || detalheNome !== r.nome) return;
+ const d = r.detalhe || {}, sit = r.estado || "parado";
+ /* Faixa PowerShell */
+ const shellRaw = limpaTexto(r.saida_ansi || r.saida || "");
+ const shellEl = $q("tdShell");
+ const shellSig = shellRaw.slice(-300);
+ if(shellEl.dataset.sig !== shellSig){
+ shellEl.dataset.sig = shellSig;
+ shellEl.textContent = shellRaw || "Aguardando saída do terminal…";
+ shellEl.scrollTop = shellEl.scrollHeight;
+ }
+ /* Lista de tarefas: usando dados do detalhe (ordem, passo, fila) */
+ const sig = JSON.stringify([sit, d, shellSig]);
+ if(sig === sigDetalhe) return;
+ sigDetalhe = sig;
+ const lista = $q("tdLista");
+ lista.replaceChildren();
+ /* Item da ordem atual */
+ if(d.titulo || d.oid){
+ const item = el("div", "tdItem");
+ const sitCls = sit === "trab" || sit === "test" ? "pendente" : sit === "erro" ? "erro" : "feito";
+ const sitTxt = sit === "trab" ? "Fazendo" : sit === "test" ? "Testando" : sit === "erro" ? "Erro" : sit === "parado" ? "Travado" : "Feito";
+ item.append(el("div", "tdiSit " + sitCls, sitTxt));
+ item.append(el("div", "tdiTexto", (d.oid ? d.oid + ": " : "") + (d.titulo || "")));
+ if(d.n > 0){
+ const passo = Math.min(d.passo_n || d.f || 0, d.n);
+ item.append(el("div", "tdiHora", "Passo " + passo + " de " + d.n + (d.desde ? " · há " + haQuanto(Math.max(0, Math.floor(Date.now()/1000 - d.desde))) : "")));
+ }
+ lista.append(item);
+ }
+ /* Fila (se houver dados) */
+ if(d.fila && Array.isArray(d.fila)){
+ d.fila.forEach(f => {
+ const item = el("div", "tdItem");
+ item.append(el("div", "tdiSit pendente", "Na fila"));
+ item.append(el("div", "tdiTexto", f.titulo || f.oid || "Tarefa"));
+ if(f.hora) item.append(el("div", "tdiHora", quando(new Date(f.hora).getTime())));
+ lista.append(item);
+ });
+ }
+ /* Feitas recentes (se houver) */
+ if(d.feitas && Array.isArray(d.feitas)){
+ d.feitas.slice(-5).reverse().forEach(f => {
+ const item = el("div", "tdItem");
+ item.append(el("div", "tdiSit feito", "Feito ✓"));
+ item.append(el("div", "tdiTexto", f.titulo || f.oid || "Tarefa"));
+ if(f.hora) item.append(el("div", "tdiHora", quando(new Date(f.hora).getTime())));
+ lista.append(item);
+ });
+ }
+ if(!lista.children.length){
+ lista.append(el("div", "tdItem", el("div", "tdiTexto", sit === "trab" ? "Trabalhando sem ordem registrada" : "Sem tarefas registradas")));
+ }
+ }catch(e){ console.error("detalhe:", e); }
+}
+setInterval(atualizaDetalhe, 3000);
+
 let termos = [], termSel = "", sigAbas = "", vendoTerm = false, envio = null;
 const parteDe = d => d && d.n > 0 ? "PARTE " + (d.passo_n || d.f || 0) + " de " + d.n : "";
+/* (I8) renderiza texto COM cores ANSI como HTML seguro; mantém as últimas ~40 linhas */
+const ansiParaHtml = (t) => {
+  const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const raw = String(t || "").replace(/\r/g, "").split("\n").slice(-40).join("\n").replace(/\s+$/, "");
+  if(!raw) return "";
+  let out = "", spanOpen = false, curC = [];
+  for(let k = 0; k < raw.length; k++){
+    if(raw[k] === "\x1b" && raw[k+1] === "["){
+      let ej = k + 2;
+      while(ej < raw.length && !/[A-Za-z]/.test(raw[ej])) ej++;
+      if(ej < raw.length){
+        const cd = raw.slice(k+2, ej), cm = raw[ej];
+        if(cm === "m"){
+          if(spanOpen){ out += "</span>"; spanOpen = false; }
+          curC = [];
+          cd.split(";").forEach(cc => {
+            cc = cc.trim();
+            if(cc === "" || cc === "0") curC = [];
+            else if(cc === "1") curC.push("ansi-bright");
+            else if(cc === "2") curC.push("ansi-dim");
+            else if(cc >= "30" && cc <= "37") curC = curC.filter(x => !x.startsWith("ansi-fg-")).concat("ansi-fg-" + ["black","red","green","yellow","blue","magenta","cyan","white"][cc-30]);
+            else if(cc >= "40" && cc <= "47") curC = curC.filter(x => !x.startsWith("ansi-bg-")).concat("ansi-bg-" + ["black","red","green","yellow","blue","magenta","cyan","white"][cc-40]);
+            else if(cc >= "90" && cc <= "97") curC = curC.filter(x => !x.startsWith("ansi-fg-")).concat("ansi-fg-bright-" + ["black","red","green","yellow","blue","magenta","cyan","white"][cc-90]);
+            else if(cc >= "100" && cc <= "107") curC = curC.filter(x => !x.startsWith("ansi-bg-")).concat("ansi-bg-bright-" + ["black","red","green","yellow","blue","magenta","cyan","white"][cc-100]);
+          });
+          if(curC.length){ out += '<span class="' + curC.join(" ") + '">'; spanOpen = true; }
+        }
+        k = ej; continue;
+      }
+    }
+    out += esc(raw[k]);
+  }
+  if(spanOpen) out += "</span>";
+  return out;
+};
 const limpaTexto = t => String(t || "").replace(/\x1b\[[0-9;?]*[ -\/]*[@-~]/g, "").replace(/\r/g, "").split("\n").slice(-40).join("\n").replace(/\s+$/, "");
 function desenhaAbas(){
   const lista = termos.slice().sort((a, b) => (b.estado === "trab") - (a.estado === "trab") || a.nome.localeCompare(b.nome));
@@ -861,13 +1159,29 @@ function desenhaAbas(){
   $q("termAberto").hidden = !t;
   if(t) escreve($q("termOrdem"), t.nome + " · " + (d ? [parteDe(d), d.oid || d.titulo].filter(Boolean).join(" · ") : t.estado === "trab" ? "trabalhando" : "parado"));
 }
-function textoTerm(t){
-  const p = $q("termTexto"), novo = limpaTexto(t) || "Aguardando o PC";
-  if(p.textContent === novo) return;
-  const noFim = p.dataset.novo === "1" || p.scrollHeight - p.scrollTop - p.clientHeight < 40;       /* rola sozinho, a não ser que o dono tenha subido */
-  p.textContent = novo; p.dataset.novo = "";
+/* (I8) renderiza terminal COM cores ANSI + marcador "mudou há Ns" (vermelho se >2 min sem mudar) */
+let _termUltimaMudanca = Date.now(), _termSigAnterior = "";
+function textoTerm(t, saidaEm){
+  const p = $q("termTexto"), raw = String(t || ""), html = ansiParaHtml(raw) || "Aguardando o PC";
+  const sig = raw.slice(-200);
+  if(sig !== _termSigAnterior){ _termSigAnterior = sig; _termUltimaMudanca = Date.now(); }
+  if(p.innerHTML === html){ atualizaMudou(saidaEm); return; }
+  const noFim = p.dataset.novo === "1" || p.scrollHeight - p.scrollTop - p.clientHeight < 40;
+  p.innerHTML = html; p.dataset.novo = "";
   if(noFim) p.scrollTop = p.scrollHeight;
+  atualizaMudou(saidaEm);
 }
+function atualizaMudou(saidaEm){
+  const el = $q("termMudou"); if(!el) return;
+  const tRef = saidaEm ? new Date(saidaEm).getTime() : _termUltimaMudanca;
+  const seg = Math.max(0, Math.floor((Date.now() - tRef) / 1000));
+  const trab = termos.some(i => i.nome === termSel && i.estado === "trab");
+  if(seg < 5){ el.textContent = ""; el.classList.remove("travado"); return; }
+  el.textContent = "mudou há " + seg + "s";
+  if(trab && seg > 120){ el.classList.add("travado"); el.textContent += " · pode estar travado"; }
+  else el.classList.remove("travado");
+}
+setInterval(() => { if(termSel) atualizaMudou(); }, 1000);
 function podeDigitar(){
   const sim = pcRemoto();
   $q("termEnvio").querySelectorAll("button,input").forEach(i => { i.disabled = !sim; });
@@ -886,7 +1200,8 @@ async function vivoTerms(){
   try{
     /* o PC manda o texto mais depressa enquanto jarvis_olhando está no futuro */
     await rest("jarvis_olhando?on_conflict=id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ id: 1, ate: new Date(Date.now() + 20000).toISOString() }) }).catch(() => {});
-    termos = (await rest("jarvis_abas?select=nome,estado,detalhe,atualizado_em,pergunta&order=nome")) || [];
+    termos = (await rest("jarvis_abas?select=nome,estado,detalhe,saida,saida_ansi,saida_em,atualizado_em,pergunta&order=nome")) || [];
+    desenhaGrade();
     desenhaAbas();
     desenhaPergs();
     const velho = termos.length && Date.now() - Math.max(...termos.map(t => new Date(t.atualizado_em).getTime() || 0)) > 120000;
@@ -894,8 +1209,8 @@ async function vivoTerms(){
     const nome = termSel;
     if(nome){
       podeDigitar();
-      const r = ((await rest("jarvis_abas?nome=eq." + encodeURIComponent(nome) + "&select=saida")) || [])[0];
-      if(nome === termSel) textoTerm(r && r.saida);
+      const r = ((await rest("jarvis_abas?nome=eq." + encodeURIComponent(nome) + "&select=saida,saida_ansi,saida_em")) || [])[0];
+      if(nome === termSel) textoTerm(r && (r.saida_ansi || r.saida), r && r.saida_em);
       const meu = envio;
       if(meu){
         const e = ((await rest("jarvis_aovivo_eventos?id=eq." + meu.id + "&select=feito")) || [])[0];
