@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Jarvis</title>
-<link rel="manifest" href="manifest.webmanifest?v=v118">
-<link rel="apple-touch-icon" href="icone-v3-180.png?v=v118">
-<link rel="icon" href="icone-v3-192.png?v=v118">
+<link rel="manifest" href="manifest.webmanifest?v=v119">
+<link rel="apple-touch-icon" href="icone-v3-180.png?v=v119">
+<link rel="icon" href="icone-v3-192.png?v=v119">
 <link rel="apple-touch-startup-image" href="splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)">
@@ -389,11 +389,11 @@ body.digitando #pe,body.digitando #btnFalar,body.digitando #transcrito{display:n
   <button class="sec" id="travaSai" style="display:none">Entrar com e-mail e senha</button>
 </div></div>
 
-<script src="config.js?v=v118"></script>
+<script src="config.js?v=v119"></script>
 <script>
 
 /* ====== Jarvis iPhone: tela inicial com barra de navegação (YF) ====== */
-const VERSAO = "v118";
+const VERSAO = "v119";
 /* (YF) Navegação por abas: atualizacao, silencio, cuidai, jarvis, anydesk */
 let yfAba = "atualizacao";
 function yfTroca(aba){ if(["atualizacao","cuidai","jarvis"].includes(aba)) ARM.set("jv_aba", aba);
@@ -498,7 +498,7 @@ function rodape(){
   r.classList.toggle("semsinal", sem);
   escreve(r, "Jarvis iPhone " + VERSAO + " · " + (s === null ? "esperando o PC" : sem ? "sem sinal do PC há " + Math.floor(s / 60) + " min" : "atualizado há " + s + " s"));
 }
-$q("rodapeVersao").textContent = "Jarvis iPhone " + VERSAO;
+$q("rodapeVersao").textContent = "Jarvis iPhone " + VERSAO; try{ const nv = (performance.getEntriesByType("navigation")[0] || {}).type || "?"; const bs = (ARM.get("jv_boots") || []).slice(-4); bs.push([new Date().toLocaleTimeString("pt-BR").slice(0,5), nv + (document.wasDiscarded ? "+descartada" : "")]); ARM.set("jv_boots", bs); $q("rodapeVersao").textContent += " · aberturas: " + bs.map(b => b[0] + " " + b[1]).join(" | "); }catch(e){}
 let sess = ARM.get("jv_sess");
 
 /* ---------- Supabase (REST + login), sem bibliotecas ---------- */
