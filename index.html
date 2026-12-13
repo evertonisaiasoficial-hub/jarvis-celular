@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Jarvis</title>
-<link rel="manifest" href="manifest.webmanifest?v=v117">
-<link rel="apple-touch-icon" href="icone-v3-180.png?v=v117">
-<link rel="icon" href="icone-v3-192.png?v=v117">
+<link rel="manifest" href="manifest.webmanifest?v=v118">
+<link rel="apple-touch-icon" href="icone-v3-180.png?v=v118">
+<link rel="icon" href="icone-v3-192.png?v=v118">
 <link rel="apple-touch-startup-image" href="splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)">
@@ -389,14 +389,14 @@ body.digitando #pe,body.digitando #btnFalar,body.digitando #transcrito{display:n
   <button class="sec" id="travaSai" style="display:none">Entrar com e-mail e senha</button>
 </div></div>
 
-<script src="config.js?v=v117"></script>
+<script src="config.js?v=v118"></script>
 <script>
 
 /* ====== Jarvis iPhone: tela inicial com barra de navegação (YF) ====== */
-const VERSAO = "v117";
+const VERSAO = "v118";
 /* (YF) Navegação por abas: atualizacao, silencio, cuidai, jarvis, anydesk */
 let yfAba = "atualizacao";
-function yfTroca(aba){
+function yfTroca(aba){ if(["atualizacao","cuidai","jarvis"].includes(aba)) ARM.set("jv_aba", aba);
   yfAba = aba;
   document.body.classList.add("yf-nav");
   document.querySelectorAll("#barraNav button").forEach(b => b.classList.toggle("ativo", b.dataset.yf === aba));
@@ -1038,7 +1038,7 @@ $q("ligaAvisos").onclick = async () => {
 };
 let relogio = null;
 function comeca(){
-  desenha(); puxa().then(iniciaAoVivo); preparaAvisos();                       /* I5: sem initGravacao(): o botão saiu e o iPhone não pede o microfone */
+  desenha(); puxa().then(iniciaAoVivo).then(() => { const ab = ARM.get("jv_aba"); if(ab && ab !== yfAba) yfTroca(ab); const sv = ARM.get("jv_termsel"), rs = ARM.get("jv_rola"); if(sv && !termSel) abreTerm(sv); if(rs) setTimeout(() => { $q("rola").scrollTop = rs; }, 400); }); preparaAvisos();   /* iOS fechou o app: volta para a tela onde estava */                       /* I5: sem initGravacao(): o botão saiu e o iPhone não pede o microfone */
   try{ if(new URLSearchParams(location.search).get("ligar")) ligacaoInicia(); }catch(e){}   /* (YX2) link ?ligar=1 abre já no modo ligação */
   if(!relogio){
     relogio = setInterval(() => { if(!document.hidden) puxa(); }, 5000);
@@ -1289,7 +1289,7 @@ function podeDigitar(){
 }
 function situacao(t, ruim){ const s = $q("termSit"); s.classList.toggle("ruim", !!ruim); escreve(s, t); }
 function abreTerm(nome){
-  termSel = termSel === nome ? "" : nome; envio = null; situacao("");
+  termSel = termSel === nome ? "" : nome; envio = null; situacao(""); ARM.set("jv_termsel", termSel);
   const p = $q("termTexto"); p.textContent = "Carregando…"; p.dataset.novo = "1"; $q("termCampo").value = "";
   desenhaAbas(); if(termSel){ podeDigitar(); vivoTerms(); }
 }
@@ -1477,7 +1477,7 @@ async function confereVersao(){
 confereVersao();
 setInterval(() => { if(!document.hidden) confereVersao(); }, 2 * 60 * 1000);
 document.addEventListener("visibilitychange", () => {
-  if(document.hidden) return;
+  if(document.hidden){ try{ ARM.set("jv_rola", $q("rola").scrollTop); }catch(e){} return; }
   mantemTela(); confereVersao();
   if(faceAtivo() && sess && !faceFresco()){ travaApp(); return; }   // só depois de 90 dias sem Face ID
   puxando = null; desenha(); puxa();          /* voltou para a frente: o pedido de antes de dormir é abandonado */
