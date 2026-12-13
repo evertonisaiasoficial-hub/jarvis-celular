@@ -10,9 +10,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Jarvis</title>
-<link rel="manifest" href="manifest.webmanifest?v=v116">
-<link rel="apple-touch-icon" href="icone-v3-180.png?v=v116">
-<link rel="icon" href="icone-v3-192.png?v=v116">
+<link rel="manifest" href="manifest.webmanifest?v=v117">
+<link rel="apple-touch-icon" href="icone-v3-180.png?v=v117">
+<link rel="icon" href="icone-v3-192.png?v=v117">
 <link rel="apple-touch-startup-image" href="splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)">
 <link rel="apple-touch-startup-image" href="splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)">
@@ -389,11 +389,11 @@ body.digitando #pe,body.digitando #btnFalar,body.digitando #transcrito{display:n
   <button class="sec" id="travaSai" style="display:none">Entrar com e-mail e senha</button>
 </div></div>
 
-<script src="config.js?v=v116"></script>
+<script src="config.js?v=v117"></script>
 <script>
 
 /* ====== Jarvis iPhone: tela inicial com barra de navegação (YF) ====== */
-const VERSAO = "v116";
+const VERSAO = "v117";
 /* (YF) Navegação por abas: atualizacao, silencio, cuidai, jarvis, anydesk */
 let yfAba = "atualizacao";
 function yfTroca(aba){
@@ -1457,13 +1457,15 @@ let swReg = null;
 if("serviceWorker" in navigator){
   const tinhaControle = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { swReg = r; r.update().catch(() => {}); }).catch(() => {});
-  navigator.serviceWorker.addEventListener("controllerchange", () => { if(tinhaControle) location.reload(); });   // versão nova instalada: recarrega sozinho
+  /* sem recarregar sozinho: a versão nova entra na próxima abertura a frio */   // versão nova instalada: recarrega sozinho
 }
+let primeiraConfere = true;
 async function confereVersao(){
+  const podeRecarregar = primeiraConfere; primeiraConfere = false;   // só no arranque: voltar de outro app NUNCA recarrega
   try{
     const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" }); if(!r.ok) return;
     const j = await r.json();
-    if(!j.versao || j.versao === VERSAO) return;
+    if(!j.versao || j.versao === VERSAO || !podeRecarregar) return;
     let ja = null; try{ ja = JSON.parse(sessionStorage.getItem("jv_recarga")); }catch(e){}
     if(ja && ja.v === j.versao && Date.now() - ja.t < 2 * 60 * 1000) return;      // já recarreguei há pouco para esta: não fica em volta
     try{ sessionStorage.setItem("jv_recarga", JSON.stringify({ v: j.versao, t: Date.now() })); }catch(e){}
